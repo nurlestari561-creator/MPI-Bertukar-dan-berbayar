@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETUALANGAN CERDAS – BERTUKAR DAN MEMBAYAR | SDN 1 BULOK</title>
+    <!-- Tailwind CSS untuk tata letak responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk tampilan edukasi anak SD yang ramah dan mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FF8FA3',
+                            pinkLight: '#FFF0F3',
+                            pinkDark: '#E05770',
+                            blue: '#72EFDD',
+                            sky: '#64DFDF',
+                            skyLight: '#E0FBF9',
+                            skyDark: '#2B9393',
+                            yellow: '#FFD166',
+                            yellowLight: '#FFF9E6',
+                            yellowDark: '#D99B16',
+                            mint: '#80ED99',
+                            mintLight: '#E8FDF0',
+                            mintDark: '#2D9C4B',
+                            purple: '#B8B8FF',
+                            purpleLight: '#F3F3FF',
+                            purpleDark: '#5A5AB5'
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F4F9F9;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 209, 102, 0.25) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(128, 237, 153, 0.25) 0%, transparent 30%),
+                radial-gradient(circle at 85% 15%, rgba(255, 143, 163, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 15% 85%, rgba(100, 223, 223, 0.25) 0%, transparent 30%);
+            background-attachment: fixed;
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Tombol 3D Gaya Game Edukasi */
+        .btn-3d {
+            transition: all 0.15s ease;
+            position: relative;
+            top: 0;
+        }
+        .btn-3d:active:not(:disabled) {
+            top: 4px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15) !important;
+        }
+        .btn-3d:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Kartu Permukaan */
+        .edu-card {
+            background: #FFFFFF;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 3px solid #EDF2F7;
+        }
+
+        /* Animasi Halaman */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Khusus Uang Kertas & Koin Rupiah */
+        .rupiah-note {
+            border-radius: 0.75rem;
+            border: 2px dashed rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .rupiah-note:hover {
+            transform: scale(1.03);
+        }
+
+        /* Pengaturan Cetak (Print) Khusus LKPD Hemat Tinta */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #lkpd-printable-area, #lkpd-printable-area * {
+                visibility: visible;
+            }
+            #lkpd-printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 10px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            input, textarea, select {
+                border: 1px solid #333 !important;
+                background: transparent !important;
+                color: black !important;
+            }
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EDF2F7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A0AEC0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ATAS ==================== -->
+    <header id="top-navbar" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-pastel-sky shadow-sm px-4 py-2.5 hidden no-print">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Judul Singkat -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('menu-utama')">
+                <div class="w-11 h-11 rounded-2xl bg-pastel-yellow flex items-center justify-center shadow-inner border-2 border-yellow-400">
+                    <!-- Ikon Kelinci Mini SVG -->
+                    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                        <ellipse cx="22" cy="18" rx="6" ry="15" fill="#FFF" stroke="#4A5568" stroke-width="3"/>
+                        <ellipse cx="22" cy="18" rx="3" ry="10" fill="#FF8FA3"/>
+                        <ellipse cx="42" cy="18" rx="6" ry="15" fill="#FFF" stroke="#4A5568" stroke-width="3"/>
+                        <ellipse cx="42" cy="18" rx="3" ry="10" fill="#FF8FA3"/>
+                        <circle cx="32" cy="40" r="18" fill="#FFF" stroke="#4A5568" stroke-width="3"/>
+                        <circle cx="25" cy="37" r="2.5" fill="#2D3748"/>
+                        <circle cx="39" cy="37" r="2.5" fill="#2D3748"/>
+                        <polygon points="32,42 29,40 35,40" fill="#FF8FA3"/>
+                        <path d="M28 45 Q32 49 36 45" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-teal-800 leading-tight">PETUALANGAN CERDAS</h1>
+                    <p class="text-xs font-bold text-pink-600">Bab V: Bertukar dan Membayar • Kelas IV SD</p>
+                </div>
+            </div>
+
+            <!-- Status Bintang, Progress & Kontrol Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Koleksi Bintang -->
+                <div class="flex items-center gap-1.5 bg-pastel-yellowLight border-2 border-pastel-yellow px-3 py-1.5 rounded-2xl shadow-sm" title="Bintang yang telah kamu kumpulkan">
+                    <span class="text-xl">⭐</span>
+                    <span id="header-star-count" class="font-display font-bold text-yellow-800 text-base sm:text-lg">0</span>
+                </div>
+
+                <!-- Indikator Progress -->
+                <div class="hidden md:flex items-center gap-2 bg-pastel-mintLight border-2 border-pastel-mint px-3 py-1.5 rounded-2xl">
+                    <span class="text-xs font-extrabold text-teal-800">Progres:</span>
+                    <div class="w-20 h-3 bg-white rounded-full overflow-hidden border border-teal-300">
+                        <div id="header-progress-bar" class="h-full bg-teal-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="header-progress-text" class="text-xs font-extrabold text-teal-800">0%</span>
+                </div>
+
+                <!-- Tombol Musik Latar -->
+                <button id="btn-bgm-toggle" onclick="toggleBGM()" class="btn-3d bg-pastel-purpleLight hover:bg-purple-200 text-purple-900 border-2 border-pastel-purple px-3 py-1.5 rounded-2xl font-bold text-sm flex items-center gap-1 shadow-[0_3px_0_#9F9FED]" title="Musik Latar Ceria">
+                    <span id="bgm-icon">🎵</span>
+                    <span class="hidden sm:inline" id="bgm-label">Musik: OFF</span>
+                </button>
+
+                <!-- Tombol Suara Narator & Efek -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" class="btn-3d bg-pastel-skyLight hover:bg-teal-100 text-teal-900 border-2 border-pastel-sky px-3 py-1.5 rounded-2xl font-bold text-sm flex items-center gap-1 shadow-[0_3px_0_#38B2AC]" title="Pengaturan Suara Narator & Efek">
+                    <span id="sound-icon">🔊</span>
+                    <span class="hidden sm:inline" id="sound-label">Suara: ON</span>
+                </button>
+
+                <!-- Tombol Beranda / Menu Utama -->
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-pastel-pink hover:bg-pink-400 text-white border-2 border-pink-500 px-3 py-1.5 rounded-2xl font-display font-bold text-sm flex items-center gap-1 shadow-[0_3px_0_#D53F8C]">
+                    <span>🏠</span>
+                    <span class="hidden sm:inline">Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- 0. HALAMAN PEMBUKA (SPLASH / LANDING PAGE)                -->
+        <!-- ========================================================= -->
+        <section id="page-pembuka" class="page-section active">
+            <div class="edu-card bg-gradient-to-br from-white via-pastel-skyLight to-pastel-yellowLight p-6 sm:p-10 relative overflow-hidden border-4 border-pastel-sky">
+                
+                <!-- Dekorasi Latar Kota Uang (SVG Awan, Koin, Toko) -->
+                <div class="absolute top-4 left-6 opacity-30 pointer-events-none animate-float">
+                    <svg class="w-20 h-12" viewBox="0 0 100 60" fill="#64DFDF"><path d="M25,50 L75,50 C88,50 95,40 90,28 C87,18 75,15 67,19 C60,7 40,7 33,20 C20,18 10,27 12,39 C13,46 19,50 25,50 Z"/></svg>
+                </div>
+                <div class="absolute top-8 right-10 opacity-30 pointer-events-none animate-bounce-slow">
+                    <div class="w-12 h-12 rounded-full bg-yellow-400 border-4 border-yellow-600 flex items-center justify-center font-display font-bold text-yellow-800">Rp</div>
+                </div>
+
+                <!-- Baris Atas Identitas Sekolah & Pengaturan Suara -->
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6 relative z-10">
+                    <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-2 rounded-full border-2 border-pink-300 shadow-sm">
+                        <span class="text-xl">🏫</span>
+                        <span class="font-display font-bold text-pink-700 text-sm sm:text-base">SDN 1 BULOK • BAHASA INDONESIA KELAS IV</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleBGM()" class="btn-3d bg-white border-2 border-purple-300 text-purple-800 px-3 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#D6BCFA] flex items-center gap-1.5">
+                            <span id="splash-bgm-icon">🎵</span>
+                            <span id="splash-bgm-text">Musik: OFF</span>
+                        </button>
+                        <button onclick="toggleSound()" class="btn-3d bg-white border-2 border-teal-400 text-teal-800 px-3 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#4FD1C5] flex items-center gap-1.5">
+                            <span id="splash-sound-icon">🔊</span>
+                            <span id="splash-sound-text">Suara: ON</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Konten Tengah Halaman Pembuka -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Kolom Kiri: Judul & Tombol -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                        <div class="inline-block bg-pastel-yellow text-yellow-900 font-display font-bold px-4 py-1.5 rounded-full text-sm border-2 border-yellow-500 shadow-sm">
+                            ✨ PETUALANGAN DI KOTA UANG ✨
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-teal-800 tracking-tight leading-tight drop-shadow-sm">
+                            PETUALANGAN <span class="text-pink-500">CERDAS</span>
+                        </h1>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-amber-600 bg-white/80 inline-block px-5 py-2 rounded-2xl border-2 border-amber-300">
+                            BERTUKAR DAN MEMBAYAR
+                        </h2>
+
+                        <!-- Kotak Dialog Sapaan Maskot -->
+                        <div class="bg-white rounded-3xl p-5 border-3 border-pink-300 shadow-md relative">
+                            <div class="flex items-start gap-3">
+                                <button onclick="speakGreeting()" class="btn-3d flex-shrink-0 w-12 h-12 rounded-2xl bg-pastel-pink text-white flex items-center justify-center text-2xl shadow-[0_4px_0_#D53F8C]" title="Dengarkan Sapaan Kelinci">
+                                    🔊
+                                </button>
+                                <div class="text-left">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600 block mb-1">🐰 Kiko si Kelinci Cerdas Menyapa:</span>
+                                    <p id="greeting-text" class="text-gray-700 font-bold text-base sm:text-lg leading-relaxed">
+                                        "Halo, teman-teman! Selamat datang di Kota Uang. Hari ini kita akan berpetualang mengenal kegiatan bertukar, membayar, dan menabung. Siap menjadi anak cerdas? Yuk, mulai petualangan kita!"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                            <button onclick="startAdventure()" class="btn-3d bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-3xl shadow-[0_6px_0_#1D7A68] flex items-center gap-3">
+                                <span>🚀</span>
+                                <span>MULAI PETUALANGAN</span>
+                            </button>
+
+                            <button onclick="openModal('modal-petunjuk')" class="btn-3d bg-pastel-yellow hover:bg-yellow-400 text-yellow-950 font-display font-bold text-lg sm:text-xl px-6 py-4 rounded-3xl border-2 border-yellow-500 shadow-[0_6px_0_#D69E2E] flex items-center gap-2">
+                                <span>📖</span>
+                                <span>PETUNJUK</span>
+                            </button>
+                        </div>
+
+                        <!-- Identitas Pengembang -->
+                        <div class="pt-3 text-sm text-gray-600 font-bold flex flex-wrap justify-center lg:justify-start items-center gap-2">
+                            <span class="bg-white/80 px-3 py-1 rounded-xl border border-gray-200">👩‍🏫 Pengembang: <strong class="text-teal-800">Nur Fuji Lestari, S.Pd.</strong></span>
+                            <span class="bg-white/80 px-3 py-1 rounded-xl border border-gray-200">📚 Materi: <strong>Bab V Kelas IV SD</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Ilustrasi Maskot Kelinci & Kota Uang -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center animate-float">
+                            <!-- Lingkaran Latar Kota Uang -->
+                            <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-xl">
+                                <!-- Lingkaran Latar -->
+                                <circle cx="160" cy="160" r="145" fill="#FFF" stroke="#64DFDF" stroke-width="8"/>
+                                <circle cx="160" cy="160" r="130" fill="#E8FDF0"/>
+                                
+                                <!-- Ilustrasi Bangunan Mini Kota Uang di Belakang -->
+                                <!-- Toko -->
+                                <rect x="45" y="135" width="65" height="70" rx="6" fill="#FF8FA3" stroke="#4A5568" stroke-width="3"/>
+                                <polygon points="40,135 77,110 115,135" fill="#FFD166" stroke="#4A5568" stroke-width="3"/>
+                                <rect x="65" y="165" width="25" height="40" fill="#FFF" stroke="#4A5568" stroke-width="2"/>
+                                
+                                <!-- Bank Mini -->
+                                <rect x="210" y="125" width="68" height="80" rx="6" fill="#72EFDD" stroke="#4A5568" stroke-width="3"/>
+                                <polygon points="205,125 244,98 283,125" fill="#B8B8FF" stroke="#4A5568" stroke-width="3"/>
+                                <text x="244" y="119" font-family="Fredoka" font-size="11" font-weight="bold" fill="#2D3748" text-anchor="middle">BANK</text>
+                                <rect x="232" y="165" width="24" height="40" fill="#FFF" stroke="#4A5568" stroke-width="2"/>
+
+                                <!-- Tanah Hijau -->
+                                <path d="M35 205 Q160 190 285 205 A130 130 0 0 1 35 205 Z" fill="#80ED99" stroke="#4A5568" stroke-width="3"/>
+
+                                <!-- MASKOT KELINCI KIKO -->
+                                <!-- Telinga Kiri -->
+                                <ellipse cx="132" cy="78" rx="16" ry="44" transform="rotate(-12 132 78)" fill="#FFFFFF" stroke="#2D3748" stroke-width="4"/>
+                                <ellipse cx="132" cy="80" rx="8" ry="30" transform="rotate(-12 132 80)" fill="#FFB3C1"/>
+                                <!-- Telinga Kanan -->
+                                <ellipse cx="188" cy="78" rx="16" ry="44" transform="rotate(12 188 78)" fill="#FFFFFF" stroke="#2D3748" stroke-width="4"/>
+                                <ellipse cx="188" cy="80" rx="8" ry="30" transform="rotate(12 188 80)" fill="#FFB3C1"/>
+
+                                <!-- Badan Kelinci (Memakai Rompi Cerdas) -->
+                                <rect x="118" y="175" width="84" height="75" rx="35" fill="#FFFFFF" stroke="#2D3748" stroke-width="4"/>
+                                <path d="M124 182 L196 182 L190 245 L130 245 Z" fill="#FFD166" stroke="#2D3748" stroke-width="3"/>
+                                <!-- Dasi Kupu-kupu Pink -->
+                                <polygon points="160,184 146,177 146,191" fill="#FF8FA3" stroke="#2D3748" stroke-width="2"/>
+                                <polygon points="160,184 174,177 174,191" fill="#FF8FA3" stroke="#2D3748" stroke-width="2"/>
+                                <circle cx="160" cy="184" r="4" fill="#E05770"/>
+
+                                <!-- Kepala Kelinci -->
+                                <ellipse cx="160" cy="138" rx="48" ry="42" fill="#FFFFFF" stroke="#2D3748" stroke-width="4"/>
+                                <!-- Pipi Merona -->
+                                <ellipse cx="128" cy="148" rx="9" ry="5" fill="#FFB3C1" opacity="0.8"/>
+                                <ellipse cx="192" cy="148" rx="9" ry="5" fill="#FFB3C1" opacity="0.8"/>
+                                <!-- Mata Berbinar -->
+                                <circle cx="142" cy="134" r="7" fill="#2D3748"/>
+                                <circle cx="144" cy="131" r="2.5" fill="#FFFFFF"/>
+                                <circle cx="178" cy="134" r="7" fill="#2D3748"/>
+                                <circle cx="180" cy="131" r="2.5" fill="#FFFFFF"/>
+                                <!-- Hidung & Mulut -->
+                                <polygon points="160,147 154,141 166,141" fill="#FF8FA3"/>
+                                <path d="M150 153 Q160 162 170 153" stroke="#2D3748" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                                <!-- Tangan Kiri Memegang Koin Rupiah -->
+                                <ellipse cx="105" cy="195" rx="16" ry="12" transform="rotate(-25 105 195)" fill="#FFF" stroke="#2D3748" stroke-width="3"/>
+                                <circle cx="92" cy="175" r="20" fill="#FFD166" stroke="#B7791F" stroke-width="3"/>
+                                <text x="92" y="180" font-family="Fredoka" font-size="14" font-weight="bold" fill="#744210" text-anchor="middle">Rp</text>
+
+                                <!-- Tangan Kanan Melambai -->
+                                <ellipse cx="215" cy="190" rx="16" ry="12" transform="rotate(25 215 190)" fill="#FFF" stroke="#2D3748" stroke-width="3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 1. MENU UTAMA (PETA PETUALANGAN KOTA UANG)                -->
+        <!-- ========================================================= -->
+        <section id="page-menu-utama" class="page-section">
+            <!-- Banner Sambutan di Menu Utama -->
+            <div class="edu-card bg-gradient-to-r from-pastel-skyLight via-white to-pastel-pinkLight p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-3 border-pastel-sky">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-yellow border-3 border-yellow-400 flex items-center justify-center text-4xl shadow-sm flex-shrink-0 animate-wiggle">
+                        🐰
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl text-teal-800">Peta Petualangan Kota Uang</h2>
+                        <p class="text-gray-700 font-semibold text-sm sm:text-base">Pilih pos petualangan di bawah ini untuk belajar, bermain, dan mengumpulkan bintang!</p>
+                    </div>
+                </div>
+                <button onclick="navigateTo('pembuka')" class="btn-3d bg-white hover:bg-gray-100 text-gray-700 border-2 border-gray-300 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0] flex items-center gap-2 self-end sm:self-center">
+                    <span>⬅️</span>
+                    <span>Halaman Awal</span>
+                </button>
+            </div>
+
+            <!-- Grid 7 Menu Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Menu 1: MATERI -->
+                <div onclick="navigateTo('materi')" class="edu-card bg-gradient-to-b from-pastel-skyLight to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-pastel-sky relative group">
+                    <span id="badge-done-materi" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-sky text-teal-900 flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        📚
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-teal-900 mb-1">1. MATERI</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">Membaca, Berdiskusi & Menulis tentang Barter, Uang, dan Menabung.</p>
+                    <div class="inline-flex items-center text-teal-700 font-extrabold text-sm">
+                        <span>Buka Pos Materi</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 2: SIMULASI -->
+                <div onclick="navigateTo('simulasi')" class="edu-card bg-gradient-to-b from-pastel-yellowLight to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-pastel-yellow relative group">
+                    <span id="badge-done-simulasi" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-yellow text-yellow-900 flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        🏪
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-yellow-900 mb-1">2. SIMULASI</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">Bermain peran di <strong>Pasar Ceria</strong>: Jual-beli dengan uang & tukar barang barter!</p>
+                    <div class="inline-flex items-center text-amber-700 font-extrabold text-sm">
+                        <span>Masuk Pasar Ceria</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 3: PRAKTIKUM -->
+                <div onclick="navigateTo('praktikum')" class="edu-card bg-gradient-to-b from-pastel-mintLight to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-pastel-mint relative group">
+                    <span id="badge-done-praktikum" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-mint text-emerald-900 flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        🐷
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-emerald-900 mb-1">3. PRAKTIKUM</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">Misi Membuat Celengan Impian & tantangan menghitung tabungan 7 hari.</p>
+                    <div class="inline-flex items-center text-emerald-700 font-extrabold text-sm">
+                        <span>Mulai Praktikum</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 4: GAME -->
+                <div onclick="navigateTo('game')" class="edu-card bg-gradient-to-b from-pastel-pinkLight to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-pastel-pink relative group">
+                    <span id="badge-done-game" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-pink text-white flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        🎮
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-pink-900 mb-1">4. GAME</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">3 Permainan Seru: Pasangkan Harganya, Berburu Koin, dan Susun Langkah.</p>
+                    <div class="inline-flex items-center text-pink-700 font-extrabold text-sm">
+                        <span>Mainkan Game</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 5: LKPD -->
+                <div onclick="navigateTo('lkpd')" class="edu-card bg-gradient-to-b from-pastel-purpleLight to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-pastel-purple relative group">
+                    <span id="badge-done-lkpd" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-pastel-purple text-purple-950 flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        📝
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-purple-900 mb-1">5. LKPD</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">Lembar Kerja Peserta Didik Interaktif yang dapat diisi & dicetak.</p>
+                    <div class="inline-flex items-center text-purple-700 font-extrabold text-sm">
+                        <span>Kerjakan LKPD</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 6: EVALUASI -->
+                <div onclick="navigateTo('evaluasi')" class="edu-card bg-gradient-to-b from-orange-50 to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-orange-300 relative group">
+                    <span id="badge-done-evaluasi" class="hidden absolute top-3 right-3 bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">✓ Selesai</span>
+                    <div class="w-16 h-16 rounded-2xl bg-orange-300 text-orange-950 flex items-center justify-center text-4xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                        🏆
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-orange-900 mb-1">6. EVALUASI</h3>
+                    <p class="text-sm text-gray-600 font-semibold mb-4">Uji kemampuanmu dengan 10 soal pilihan ganda & raih sertifikat bintang!</p>
+                    <div class="inline-flex items-center text-orange-700 font-extrabold text-sm">
+                        <span>Mulai Evaluasi</span>
+                        <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                    </div>
+                </div>
+
+                <!-- Menu 7: PENGEMBANG -->
+                <div onclick="navigateTo('pengembang')" class="edu-card bg-gradient-to-b from-blue-50 to-white p-5 cursor-pointer hover:-translate-y-1.5 transition-all border-3 border-blue-300 relative group sm:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-300 text-blue-950 flex items-center justify-center text-4xl shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-blue-900 mb-1">7. PENGEMBANG MEDIA</h3>
+                            <p class="text-sm text-gray-600 font-semibold mb-2">Profil pengembang media pembelajaran interaktif SDN 1 BULOK (Nur Fuji Lestari, S.Pd.).</p>
+                            <div class="inline-flex items-center text-blue-700 font-extrabold text-sm">
+                                <span>Lihat Profil Pengembang</span>
+                                <span class="ml-1 group-hover:translate-x-1 transition-transform">➔</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. MENU MATERI (MEMBACA, BERDISKUSI, MENULIS)             -->
+        <!-- ========================================================= -->
+        <section id="page-materi" class="page-section">
+            <!-- Header Halaman Materi -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-pastel-sky text-teal-900 text-xs font-extrabold px-3 py-1 rounded-full">POS 1 • MATERI PEMBELAJARAN</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-teal-800 mt-1">Bab V: Bertukar dan Membayar</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <!-- Tab 3 Bagian Utama Materi -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                <button id="tab-materi-0" onclick="selectMateriCategory(0)" class="btn-3d bg-pastel-sky text-teal-950 border-3 border-teal-500 p-3 sm:p-4 rounded-2xl font-display font-bold text-sm sm:text-lg shadow-[0_4px_0_#2B9393] flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <span class="text-2xl">📖</span>
+                    <span>A. MEMBACA</span>
+                </button>
+                <button id="tab-materi-1" onclick="selectMateriCategory(1)" class="btn-3d bg-white text-gray-600 border-3 border-gray-200 p-3 sm:p-4 rounded-2xl font-display font-bold text-sm sm:text-lg shadow-[0_4px_0_#CBD5E0] flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <span class="text-2xl">💬</span>
+                    <span>B. BERDISKUSI</span>
+                </button>
+                <button id="tab-materi-2" onclick="selectMateriCategory(2)" class="btn-3d bg-white text-gray-600 border-3 border-gray-200 p-3 sm:p-4 rounded-2xl font-display font-bold text-sm sm:text-lg shadow-[0_4px_0_#CBD5E0] flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <span class="text-2xl">✍️</span>
+                    <span>C. MENULIS</span>
+                </button>
+            </div>
+
+            <!-- Sub-menu Topik dalam Kategori -->
+            <div id="materi-subtopics" class="flex flex-wrap gap-2 mb-5"></div>
+
+            <!-- Area Konten Materi Dinamis -->
+            <div id="materi-content-container" class="edu-card p-5 sm:p-8 border-3 border-pastel-sky">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. MENU SIMULASI ("PASAR CERIA" & BARTER)                 -->
+        <!-- ========================================================= -->
+        <section id="page-simulasi" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-pastel-yellow text-yellow-900 text-xs font-extrabold px-3 py-1 rounded-full">POS 2 • SIMULASI INTERAKTIF</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-amber-800 mt-1">🏪 Simulasi Pasar Ceria</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <!-- Pilihan Mode Simulasi -->
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button id="sim-mode-jualbeli" onclick="switchSimMode('jualbeli')" class="btn-3d bg-pastel-yellow text-yellow-950 border-3 border-yellow-500 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#D69E2E]">
+                    💰 1. Simulasi Jual Beli (Uang Rupiah)
+                </button>
+                <button id="sim-mode-barter" onclick="switchSimMode('barter')" class="btn-3d bg-white text-gray-700 border-3 border-gray-300 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#CBD5E0]">
+                    🔄 2. Simulasi Barter (Tukar Barang)
+                </button>
+            </div>
+
+            <!-- MODE 1: SIMULASI JUAL BELI -->
+            <div id="simulasi-jualbeli-panel" class="space-y-6">
+                <!-- Pilih Peran -->
+                <div class="edu-card p-5 bg-pastel-yellowLight/50 border-2 border-pastel-yellow flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-amber-900">Pilih Peranmu di Pasar Ceria:</h3>
+                        <p class="text-sm text-gray-600 font-semibold">Kamu bisa mencoba menjadi Pembeli yang membayar atau Penjual yang menghitung kembalian!</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="role-pembeli" onclick="setSimRole('pembeli')" class="btn-3d bg-teal-500 text-white px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#234E52]">
+                            🎒 Jadi Pembeli
+                        </button>
+                        <button id="role-penjual" onclick="setSimRole('penjual')" class="btn-3d bg-white text-gray-700 border-2 border-gray-300 px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#CBD5E0]">
+                            🧑‍💼 Jadi Penjual (Kasir)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Etalase Barang Pasar Ceria -->
+                <div class="edu-card p-5">
+                    <h3 class="font-display font-bold text-xl text-teal-800 mb-3">🛍️ Etalase Alat Tulis Pasar Ceria</h3>
+                    <p class="text-sm text-gray-600 mb-4 font-semibold">Klik barang untuk memasukkannya ke keranjang belanja:</p>
+                    <div id="pasar-items-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        <!-- Diisi JS -->
+                    </div>
+                </div>
+
+                <!-- Area Transaksi Dinamis (Pembeli / Penjual) -->
+                <div id="sim-transaction-area" class="edu-card p-6 border-3 border-teal-400">
+                    <!-- Diisi JS -->
+                </div>
+            </div>
+
+            <!-- MODE 2: SIMULASI BARTER -->
+            <div id="simulasi-barter-panel" class="hidden space-y-6">
+                <div class="edu-card p-6 border-3 border-pink-300 bg-gradient-to-br from-white to-pastel-pinkLight">
+                    <div class="flex items-start gap-3 mb-5">
+                        <span class="text-4xl">🔄</span>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-pink-800">Simulasi Tukar Barang (Barter)</h3>
+                            <p class="text-gray-700 text-sm sm:text-base font-semibold">
+                                Dahulu, sebelum ada uang, orang bertukar barang dengan barang (barter). Syarat barter berhasil adalah <strong>kedua pihak saling membutuhkan dan sepakat</strong>!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Barang Milikmu -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-teal-300">
+                            <h4 class="font-display font-bold text-teal-800 mb-2">1. Pilih Barang yang Kamu Miliki:</h4>
+                            <select id="barter-my-item" onchange="updateBarterPreview()" class="w-full p-3 rounded-xl border-2 border-teal-400 font-bold text-gray-800 bg-pastel-skyLight">
+                                <option value="pisang">🍌 1 Sisir Pisang Matang (Nilai setara Rp10.000)</option>
+                                <option value="pensil">✏️ 1 Kotak Pensil Warna (Nilai setara Rp15.000)</option>
+                                <option value="beras">🌾 1 Kantong Beras 1 kg (Nilai setara Rp15.000)</option>
+                                <option value="kelereng">🔮 10 Butir Kelereng Kaca (Nilai setara Rp3.000)</option>
+                            </select>
+                            <div id="barter-my-preview" class="mt-3 p-4 rounded-xl bg-gray-50 text-center"></div>
+                        </div>
+
+                        <!-- Barang Teman (Siti / Edo) -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-pink-300">
+                            <h4 class="font-display font-bold text-pink-800 mb-2">2. Pilih Barang Teman yang Ingin Ditukar:</h4>
+                            <select id="barter-friend-item" onchange="updateBarterPreview()" class="w-full p-3 rounded-xl border-2 border-pink-400 font-bold text-gray-800 bg-pastel-pinkLight">
+                                <option value="telur">🥚 6 Butir Telur Ayam (Milik Budi - Butuh buah pisang)</option>
+                                <option value="buku">📘 1 Buku Gambar Tebal (Milik Sari - Butuh pensil warna)</option>
+                                <option value="ikan">🐟 2 Ekor Ikan Segar (Milik Nelayan - Butuh beras)</option>
+                                <option value="tas">🎒 1 Tas Sekolah Baru (Milik Toko - Tidak butuh kelereng)</option>
+                            </select>
+                            <div id="barter-friend-preview" class="mt-3 p-4 rounded-xl bg-gray-50 text-center"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan Kesepakatan -->
+                    <div class="bg-pastel-yellowLight p-5 rounded-2xl border-2 border-yellow-400 text-center space-y-4">
+                        <p class="font-display font-bold text-lg text-yellow-900">Apakah menurutmu pertukaran barang ini adil dan kedua pihak akan setuju?</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="evaluateBarter(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#22543D]">
+                                👍 Ya, Kedua Pihak Setuju!
+                            </button>
+                            <button onclick="evaluateBarter(false)" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#742A2A]">
+                                👎 Tidak Setuju (Tidak Sebanding / Tidak Butuh)
+                            </button>
+                        </div>
+                        <div id="barter-feedback" class="hidden mt-4 p-4 rounded-2xl bg-white border-2 text-left font-semibold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. MENU PRAKTIKUM ("MISI MEMBUAT CELENGAN IMPIAN")         -->
+        <!-- ========================================================= -->
+        <section id="page-praktikum" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-pastel-mint text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-full">POS 3 • PROYEK KREATIF</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-emerald-800 mt-1">🐷 Misi Membuat Celengan Impian</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Tujuan & Peringatan Keamanan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="edu-card p-5 bg-pastel-mintLight/60 border-2 border-pastel-mint">
+                        <h3 class="font-display font-bold text-xl text-emerald-900 mb-2">🎯 Tujuan Kegiatan</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-gray-700 font-semibold text-sm sm:text-base">
+                            <li>Memahami teks prosedur pembuatan karya kerajinan sederhana.</li>
+                            <li>Memanfaatkan barang bekas (botol plastik/kaleng) menjadi celengan.</li>
+                            <li>Membiasakan diri menyisihkan uang jajan untuk menabung setiap hari.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-card p-5 bg-rose-50 border-3 border-rose-300">
+                        <h3 class="font-display font-bold text-xl text-rose-800 mb-2 flex items-center gap-2">
+                            <span>⚠️</span>
+                            <span>Keselamatan Kerja (Wajib Diperhatikan!)</span>
+                        </h3>
+                        <p class="text-gray-700 font-semibold text-sm sm:text-base leading-relaxed">
+                            Saat membuat lubang uang pada botol plastik atau kardus menggunakan <strong>gunting atau pisau cutter</strong>, <strong>mintalah bantuan Bapak/Ibu Guru atau Orang Tua</strong>. Jangan menggunakan benda tajam sendirian agar tanganmu tetap aman!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Alat dan Bahan -->
+                <div class="edu-card p-5">
+                    <h3 class="font-display font-bold text-xl text-teal-800 mb-3">🧰 Alat dan Bahan yang Disiapkan</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-center">
+                        <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                            <div class="text-3xl mb-1">🧴</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Botol Plastik Bekas</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-pink-50 border-2 border-pink-200">
+                            <div class="text-3xl mb-1">🎨</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Kertas Origami / Cat</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-yellow-50 border-2 border-yellow-200">
+                            <div class="text-3xl mb-1">✂️</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Gunting & Cutter</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-purple-50 border-2 border-purple-200">
+                            <div class="text-3xl mb-1">🧴</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Lem Kertas / Isolasi</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                            <div class="text-3xl mb-1">🖊️</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Spidol Warna</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-orange-50 border-2 border-orange-200">
+                            <div class="text-3xl mb-1">🎀</div>
+                            <p class="font-bold text-xs sm:text-sm text-gray-800">Hiasan Pita / Stiker</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Langkah-Langkah Pembuatan dengan Ilustrasi SVG -->
+                <div class="edu-card p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display font-bold text-xl text-teal-800">📋 Langkah-Langkah Membuat Celengan Impian</h3>
+                        <button onclick="speakText('Langkah membuat celengan impian. Pertama, bersihkan dan keringkan botol plastik bekas. Kedua, minta bantuan guru untuk membuat lubang uang. Ketiga, lapisi botol dengan kertas warna. Keempat, gambar mata, telinga, dan hiasan lucu. Kelima, celengan siap digunakan untuk menabung!')" class="btn-3d bg-pastel-sky text-teal-900 px-3 py-1.5 rounded-xl font-bold text-sm shadow-[0_3px_0_#2B9393]">
+                            🔊 Dengarkan Langkah
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Langkah 1 -->
+                        <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 flex flex-col items-center text-center">
+                            <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-display font-bold flex items-center justify-center mb-2">1</span>
+                            <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80">
+                                <rect x="28" y="20" width="24" height="48" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+                                <rect x="33" y="12" width="14" height="8" rx="2" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
+                                <path d="M18 30 L24 35 M62 30 L56 35 M20 50 L25 48" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <h4 class="font-bold text-teal-900 text-sm mb-1">Cuci & Keringkan</h4>
+                            <p class="text-xs text-gray-600">Cuci bersih botol plastik bekas dan lap hingga benar-benar kering.</p>
+                        </div>
+
+                        <!-- Langkah 2 -->
+                        <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200 flex flex-col items-center text-center">
+                            <span class="w-8 h-8 rounded-full bg-rose-600 text-white font-display font-bold flex items-center justify-center mb-2">2</span>
+                            <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80">
+                                <rect x="28" y="20" width="24" height="48" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+                                <rect x="37" y="30" width="6" height="22" rx="3" fill="#1E293B"/>
+                                <text x="40" y="75" font-size="9" font-weight="bold" fill="#E11D48" text-anchor="middle">Bantuan Guru</text>
+                            </svg>
+                            <h4 class="font-bold text-rose-900 text-sm mb-1">Buat Lubang Uang</h4>
+                            <p class="text-xs text-gray-600">Minta bantuan guru membuat celah memanjang untuk memasukkan uang.</p>
+                        </div>
+
+                        <!-- Langkah 3 -->
+                        <div class="bg-yellow-50 p-4 rounded-2xl border-2 border-yellow-200 flex flex-col items-center text-center">
+                            <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-display font-bold flex items-center justify-center mb-2">3</span>
+                            <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80">
+                                <rect x="28" y="20" width="24" height="48" rx="6" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+                                <rect x="37" y="30" width="6" height="20" rx="3" fill="#1E293B"/>
+                                <path d="M22 40 L28 40 M52 40 L58 40" stroke="#CA8A04" stroke-width="2"/>
+                            </svg>
+                            <h4 class="font-bold text-amber-900 text-sm mb-1">Balut Kertas Warna</h4>
+                            <p class="text-xs text-gray-600">Tempelkan kertas origami warna-warni menyelimuti badan botol dengan rapi.</p>
+                        </div>
+
+                        <!-- Langkah 4 -->
+                        <div class="bg-pink-50 p-4 rounded-2xl border-2 border-pink-200 flex flex-col items-center text-center">
+                            <span class="w-8 h-8 rounded-full bg-pink-600 text-white font-display font-bold flex items-center justify-center mb-2">4</span>
+                            <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80">
+                                <ellipse cx="32" cy="16" rx="4" ry="10" fill="#F472B6"/>
+                                <ellipse cx="48" cy="16" rx="4" ry="10" fill="#F472B6"/>
+                                <rect x="26" y="22" width="28" height="46" rx="8" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.5"/>
+                                <circle cx="34" cy="38" r="2.5" fill="#1E293B"/>
+                                <circle cx="46" cy="38" r="2.5" fill="#1E293B"/>
+                                <ellipse cx="40" cy="46" rx="6" ry="4" fill="#F43F5E"/>
+                            </svg>
+                            <h4 class="font-bold text-pink-900 text-sm mb-1">Hias Karakter Lucu</h4>
+                            <p class="text-xs text-gray-600">Tambahkan telinga, mata, hidung, atau tulisan impianmu pada celengan.</p>
+                        </div>
+
+                        <!-- Langkah 5 -->
+                        <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200 flex flex-col items-center text-center">
+                            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-display font-bold flex items-center justify-center mb-2">5</span>
+                            <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80">
+                                <rect x="26" y="24" width="28" height="44" rx="8" fill="#86EFAC" stroke="#16A34A" stroke-width="2.5"/>
+                                <circle cx="40" cy="14" r="8" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                                <text x="40" y="17" font-size="8" font-weight="bold" fill="#713F12" text-anchor="middle">Rp</text>
+                                <path d="M40 23 L40 28" stroke="#16A34A" stroke-width="2" stroke-dasharray="2,2"/>
+                            </svg>
+                            <h4 class="font-bold text-emerald-900 text-sm mb-1">Siap Menabung!</h4>
+                            <p class="text-xs text-gray-600">Masukkan uang koin atau uang kertas setiap hari secara rutin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tantangan Interaktif 1: Mengurutkan Langkah Pembuatan Celengan -->
+                <div class="edu-card p-6 border-3 border-pastel-yellow bg-pastel-yellowLight/40">
+                    <h3 class="font-display font-bold text-xl text-amber-900 mb-2">🧩 Tantangan 1: Urutkan Langkah Pembuatan Celengan</h3>
+                    <p class="text-sm text-gray-700 font-semibold mb-4">Klik langkah-langkah acak di bawah ini secara berurutan dari langkah ke-1 sampai ke-5!</p>
+                    
+                    <div id="praktikum-order-pool" class="flex flex-wrap gap-2 mb-4"></div>
+                    <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-amber-400 min-h-[80px] mb-4">
+                        <p class="text-xs font-extrabold text-amber-700 uppercase mb-2">Urutan Pilihanmu:</p>
+                        <ol id="praktikum-order-selected" class="list-decimal list-inside space-y-1.5 font-bold text-gray-800"></ol>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="checkPraktikumOrder()" class="btn-3d bg-emerald-500 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#22543D]">
+                            ✅ Periksa Urutan
+                        </button>
+                        <button onclick="resetPraktikumOrder()" class="btn-3d bg-gray-200 text-gray-800 font-bold px-4 py-2.5 rounded-2xl shadow-[0_4px_0_#A0AEC0]">
+                            🔄 Ulangi Susunan
+                        </button>
+                    </div>
+                    <div id="praktikum-order-feedback" class="hidden mt-4 p-4 rounded-2xl font-bold"></div>
+                </div>
+
+                <!-- Tantangan Interaktif 2: Tantangan Menabung 7 Hari -->
+                <div class="edu-card p-6 border-3 border-pastel-pink bg-gradient-to-r from-pastel-pinkLight to-white">
+                    <h3 class="font-display font-bold text-xl text-pink-900 mb-2">💰 Tantangan 2: Hitung Tabunganmu!</h3>
+                    <div class="bg-white p-4 rounded-2xl border-2 border-pink-300 mb-4">
+                        <p class="font-bold text-gray-800 text-base sm:text-lg">
+                            "Jika kamu menabung <span class="text-pink-600">Rp2.000</span> setiap hari, berapa jumlah tabunganmu selama <span class="text-teal-600">7 hari</span>?"
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <span class="font-display font-bold text-lg text-gray-700">Rp</span>
+                        <input type="number" id="input-tabungan-7hari" placeholder="Masukkan angka (contoh: 10000)" class="p-3 rounded-2xl border-3 border-pink-300 font-display font-bold text-lg w-64 focus:outline-none focus:border-pink-500">
+                        <button onclick="checkTabunganChallenge()" class="btn-3d bg-pink-500 hover:bg-pink-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#97266D]">
+                            Periksa Jawaban
+                        </button>
+                        <button onclick="toggleHintTabungan()" class="btn-3d bg-pastel-yellow text-yellow-950 font-bold px-4 py-3 rounded-2xl shadow-[0_4px_0_#D69E2E]">
+                            💡 Lihat Petunjuk
+                        </button>
+                    </div>
+
+                    <div id="hint-tabungan-box" class="hidden p-4 rounded-2xl bg-yellow-50 border-2 border-yellow-300 text-yellow-900 font-semibold text-sm mb-3">
+                        <strong>Petunjuk:</strong> Dalam 1 minggu ada 7 hari. Kalikan uang tabungan harian (Rp2.000) dengan 7 hari, atau jumlahkan Rp2.000 sebanyak 7 kali!
+                    </div>
+
+                    <div id="feedback-tabungan-box" class="hidden p-4 rounded-2xl font-semibold"></div>
+                </div>
+
+                <!-- Tugas Praktik Bersama Guru -->
+                <div class="edu-card p-5 bg-blue-50 border-2 border-blue-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🏫</span>
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-blue-900">Tugas Proyek Kelas IV SDN 1 BULOK</h4>
+                            <p class="text-sm text-gray-700 font-semibold">Buatlah Celengan Impianmu di kelas bersama Bapak/Ibu Guru, lalu tunjukkan hasilnya di depan teman-teman!</p>
+                        </div>
+                    </div>
+                    <button onclick="completeSection('praktikum', 3)" class="btn-3d bg-blue-600 text-white font-display font-bold px-5 py-3 rounded-2xl shadow-[0_4px_0_#1E40AF] flex-shrink-0">
+                        ⭐ Tandai Praktikum Selesai
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. MENU GAME (3 PERMAINAN EDUKATIF INTERAKTIF)            -->
+        <!-- ========================================================= -->
+        <section id="page-game" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-pastel-pink text-white text-xs font-extrabold px-3 py-1 rounded-full">POS 4 • ARENA BERMAIN</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-pink-800 mt-1">🎮 Arena Game Kota Uang</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <!-- Pemilih 3 Game -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <button id="btn-select-game1" onclick="startGame(1)" class="btn-3d bg-pastel-sky text-teal-950 border-3 border-teal-500 p-4 rounded-2xl font-display font-bold text-left shadow-[0_4px_0_#2B9393]">
+                    <div class="text-2xl mb-1">💵 Game 1</div>
+                    <div class="text-base">PASANGKAN HARGANYA</div>
+                    <div class="text-xs font-sans font-semibold opacity-80">Cocokkan gambar uang rupiah (5 Soal)</div>
+                </button>
+
+                <button id="btn-select-game2" onclick="startGame(2)" class="btn-3d bg-white text-gray-700 border-3 border-gray-200 p-4 rounded-2xl font-display font-bold text-left shadow-[0_4px_0_#CBD5E0]">
+                    <div class="text-2xl mb-1">🪙 Game 2</div>
+                    <div class="text-base">BERBURU KOIN</div>
+                    <div class="text-xs font-sans font-semibold opacity-80">Kuis bacaan & infografik (5 Soal)</div>
+                </button>
+
+                <button id="btn-select-game3" onclick="startGame(3)" class="btn-3d bg-white text-gray-700 border-3 border-gray-200 p-4 rounded-2xl font-display font-bold text-left shadow-[0_4px_0_#CBD5E0]">
+                    <div class="text-2xl mb-1">🧩 Game 3</div>
+                    <div class="text-base">SUSUN KATA & LANGKAH</div>
+                    <div class="text-xs font-sans font-semibold opacity-80">Rangkai kalimat & langkah celengan</div>
+                </button>
+            </div>
+
+            <!-- Area Papan Permainan -->
+            <div id="game-board-container" class="edu-card p-6 border-4 border-pastel-pink min-h-[360px]">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. MENU LKPD INTERAKTIF & SIAP CETAK                      -->
+        <!-- ========================================================= -->
+        <section id="page-lkpd" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+                <div>
+                    <span class="bg-pastel-purple text-purple-950 text-xs font-extrabold px-3 py-1 rounded-full">POS 5 • LEMBAR KERJA</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-purple-900 mt-1">📝 LKPD Interaktif</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-2xl font-display font-bold text-sm shadow-[0_3px_0_#22543D] flex items-center gap-1.5">
+                        <span>🖨️</span>
+                        <span>Cetak LKPD</span>
+                    </button>
+                    <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                        🏠 Kembali
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area LKPD yang dapat dicetak bersih -->
+            <div id="lkpd-printable-area" class="edu-card p-6 sm:p-8 border-3 border-pastel-purple space-y-6">
+                <!-- Kop LKPD -->
+                <div class="border-b-4 border-double border-gray-400 pb-4 text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-600">SDN 1 BULOK • MATA PELAJARAN BAHASA INDONESIA KELAS IV</p>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-purple-900 mt-1">
+                        LEMBAR KERJA PESERTA DIDIK – MISI CERDAS BERTUKAR DAN MEMBAYAR
+                    </h3>
+                </div>
+
+                <!-- Identitas Siswa -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-purple-50/70 p-4 rounded-2xl border-2 border-purple-200">
+                    <div>
+                        <label class="block text-xs font-extrabold text-purple-900 mb-1">Nama Siswa:</label>
+                        <input type="text" id="lkpd-nama" oninput="saveLKPDData()" placeholder="Tulis nama lengkapmu..." class="w-full p-2.5 rounded-xl border-2 border-purple-300 font-bold text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-purple-900 mb-1">Kelas:</label>
+                        <input type="text" id="lkpd-kelas" value="IV (Empat)" oninput="saveLKPDData()" class="w-full p-2.5 rounded-xl border-2 border-purple-300 font-bold text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-purple-900 mb-1">Nomor Absen:</label>
+                        <input type="text" id="lkpd-absen" oninput="saveLKPDData()" placeholder="Contoh: 05" class="w-full p-2.5 rounded-xl border-2 border-purple-300 font-bold text-sm bg-white">
+                    </div>
+                </div>
+
+                <!-- Kegiatan 1: Membaca Teks dan Menjawab Pertanyaan -->
+                <div class="space-y-3 border-2 border-gray-200 p-4 rounded-2xl">
+                    <h4 class="font-display font-bold text-lg text-teal-800">Kegiatan 1: Membaca Teks dan Menjawab Pertanyaan</h4>
+                    <div class="bg-sky-50 p-4 rounded-xl text-sm leading-relaxed text-gray-800 border border-sky-200">
+                        <p class="font-bold mb-1">Bacaan: "Pasar Hewan di Desa Sukamaju"</p>
+                        <p>
+                            Dahulu, warga Desa Sukamaju melakukan <strong>barter</strong> untuk memenuhi kebutuhan sehari-hari. Pak Budi menukar dua ekor ayam dengan sekarung beras milik Bu Ani. Namun, barter sering menyulitkan karena tidak semua orang membutuhkan barang yang ditawarkan. Kini, warga menggunakan <strong>uang rupiah</strong> sebagai alat pembayaran yang sah karena nilainya jelas dan mudah dibawa.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">1a. Apa nama kegiatan tukar-menukar barang tanpa uang pada bacaan di atas?</label>
+                            <select id="lkpd-q1a" onchange="saveLKPDData()" class="w-full p-2.5 rounded-xl border-2 border-gray-300 font-bold text-sm bg-white">
+                                <option value="">-- Pilih Jawaban --</option>
+                                <option value="barter">Barter</option>
+                                <option value="menabung">Menabung</option>
+                                <option value="sedekah">Sedekah</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">1b. Mengapa warga kini lebih memilih menggunakan uang rupiah?</label>
+                            <select id="lkpd-q1b" onchange="saveLKPDData()" class="w-full p-2.5 rounded-xl border-2 border-gray-300 font-bold text-sm bg-white">
+                                <option value="">-- Pilih Jawaban --</option>
+                                <option value="berat">Karena uang sangat berat</option>
+                                <option value="jelas">Karena nilainya jelas dan mudah dibawa</option>
+                                <option value="mahal">Karena harganya mahal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kegiatan 2: Mengamati Infografik -->
+                <div class="space-y-3 border-2 border-gray-200 p-4 rounded-2xl">
+                    <h4 class="font-display font-bold text-lg text-amber-800">Kegiatan 2: Mengamati Infografik "Ciri Keaslian Uang Rupiah (3D)"</h4>
+                    <div class="grid grid-cols-3 gap-3 text-center bg-amber-50 p-3 rounded-xl border border-amber-200">
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm">
+                            <div class="text-2xl">👀</div>
+                            <div class="font-bold text-xs text-amber-900">1. DILIHAT</div>
+                            <div class="text-[11px] text-gray-600">Warna uang terang & benang pengaman terlihat.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm">
+                            <div class="text-2xl">✋</div>
+                            <div class="font-bold text-xs text-amber-900">2. DIRABA</div>
+                            <div class="text-[11px] text-gray-600">Terasa kasar pada angka nominal dan gambar pahlawan.</div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl shadow-sm">
+                            <div class="text-2xl">🔦</div>
+                            <div class="font-bold text-xs text-amber-900">3. DITERAWANG</div>
+                            <div class="text-[11px] text-gray-600">Tampak tanda air (watermark) gambar pahlawan.</div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">2. Berdasarkan infografik di atas, cara memeriksa uang dengan menyentuh bagian yang terasa kasar disebut:</label>
+                        <select id="lkpd-q2" onchange="saveLKPDData()" class="w-full p-2.5 rounded-xl border-2 border-gray-300 font-bold text-sm bg-white">
+                            <option value="">-- Pilih Jawaban --</option>
+                            <option value="dilihat">Dilihat</option>
+                            <option value="diraba">Diraba</option>
+                            <option value="diterawang">Diterawang</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Kegiatan 3: Menuliskan Cara Menabung -->
+                <div class="space-y-2 border-2 border-gray-200 p-4 rounded-2xl">
+                    <h4 class="font-display font-bold text-lg text-emerald-800">Kegiatan 3: Menuliskan Cara Menabung yang Baik</h4>
+                    <label class="block text-xs font-bold text-gray-700">Tuliskan 2 cara yang dapat kamu lakukan agar berhasil menabung (contoh: menyisihkan uang saku):</label>
+                    <textarea id="lkpd-q3" rows="2" oninput="saveLKPDData()" placeholder="Ketik jawabanmu di sini..." class="w-full p-3 rounded-xl border-2 border-gray-300 text-sm font-semibold"></textarea>
+                </div>
+
+                <!-- Kegiatan 4: Mengurutkan Langkah Membuat Celengan -->
+                <div class="space-y-2 border-2 border-gray-200 p-4 rounded-2xl">
+                    <h4 class="font-display font-bold text-lg text-pink-800">Kegiatan 4: Mengurutkan Langkah Membuat Celengan</h4>
+                    <p class="text-xs text-gray-600 font-semibold">Pilih nomor urutan yang benar (1 sampai 4) untuk setiap langkah berikut:</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl">
+                            <span>A. Hias botol dengan kertas warna dan gambar lucu.</span>
+                            <select id="lkpd-q4a" onchange="saveLKPDData()" class="p-1.5 rounded-lg border-2 border-gray-300 font-bold">
+                                <option value="">Urutan?</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl">
+                            <span>B. Siapkan botol plastik bekas, cuci bersih dan keringkan.</span>
+                            <select id="lkpd-q4b" onchange="saveLKPDData()" class="p-1.5 rounded-lg border-2 border-gray-300 font-bold">
+                                <option value="">Urutan?</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl">
+                            <span>C. Celengan siap digunakan untuk menabung uang setiap hari.</span>
+                            <select id="lkpd-q4c" onchange="saveLKPDData()" class="p-1.5 rounded-lg border-2 border-gray-300 font-bold">
+                                <option value="">Urutan?</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-gray-50 p-2 rounded-xl">
+                            <span>D. Minta bantuan guru membuat lubang uang pada botol.</span>
+                            <select id="lkpd-q4d" onchange="saveLKPDData()" class="p-1.5 rounded-lg border-2 border-gray-300 font-bold">
+                                <option value="">Urutan?</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kegiatan 5: Menuliskan Pengalaman Menabung -->
+                <div class="space-y-2 border-2 border-gray-200 p-4 rounded-2xl">
+                    <h4 class="font-display font-bold text-lg text-blue-800">Kegiatan 5: Cerita Pengalaman Menabungku</h4>
+                    <label class="block text-xs font-bold text-gray-700">Ceritakan secara singkat pengalamanmu saat menabung dan barang impian apa yang ingin kamu beli dari hasil tabunganmu:</label>
+                    <textarea id="lkpd-q5" rows="3" oninput="saveLKPDData()" placeholder="Contoh: Saya menabung uang jajan setiap hari di celengan botol. Uang tabungan itu akan saya gunakan untuk membeli buku cerita..." class="w-full p-3 rounded-xl border-2 border-gray-300 text-sm font-semibold"></textarea>
+                </div>
+
+                <!-- Tombol Periksa LKPD -->
+                <div class="no-print pt-2 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="checkLKPDObjective()" class="btn-3d bg-purple-600 hover:bg-purple-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#44337A]">
+                        ✅ Periksa Jawaban LKPD
+                    </button>
+                    <button onclick="window.print()" class="btn-3d bg-teal-600 hover:bg-teal-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#234E52]">
+                        🖨️ Cetak / Simpan PDF LKPD
+                    </button>
+                </div>
+
+                <div id="lkpd-result-box" class="hidden no-print p-4 rounded-2xl font-bold"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 7. MENU EVALUASI (10 SOAL PILIHAN GANDA OTOMATIS)         -->
+        <!-- ========================================================= -->
+        <section id="page-evaluasi" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-orange-200 text-orange-950 text-xs font-extrabold px-3 py-1 rounded-full">POS 6 • UJIAN AKHIR BAB V</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-orange-900 mt-1">🏆 Evaluasi Petualangan Cerdas</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <div id="evaluasi-container" class="edu-card p-6 sm:p-8 border-4 border-orange-300">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 8. MENU PENGEMBANG                                        -->
+        <!-- ========================================================= -->
+        <section id="page-pengembang" class="page-section">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="bg-blue-200 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full">POS 7 • PROFIL</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-blue-900 mt-1">👩‍🏫 Profil Pengembang Media</h2>
+                </div>
+                <button onclick="navigateTo('menu-utama')" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-2xl font-bold text-sm shadow-[0_3px_0_#CBD5E0]">
+                    🏠 Kembali ke Peta
+                </button>
+            </div>
+
+            <div class="edu-card p-6 sm:p-10 bg-gradient-to-br from-white via-blue-50 to-pastel-pinkLight border-4 border-blue-300 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <!-- Avatar Ilustrasi Guru SD Ramah -->
+                    <div class="w-40 h-40 rounded-3xl bg-pastel-yellow border-4 border-yellow-400 flex items-center justify-center shadow-lg flex-shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-32 h-32">
+                            <circle cx="60" cy="60" r="54" fill="#FFF"/>
+                            <!-- Kerudung Pastel Pink -->
+                            <path d="M25 65 C25 25, 95 25, 95 65 L100 105 L20 105 Z" fill="#FF8FA3" stroke="#2D3748" stroke-width="3"/>
+                            <!-- Wajah -->
+                            <ellipse cx="60" cy="56" rx="22" ry="25" fill="#FDE68A" stroke="#2D3748" stroke-width="2.5"/>
+                            <!-- Mata & Senyum -->
+                            <circle cx="52" cy="53" r="2.5" fill="#2D3748"/>
+                            <circle cx="68" cy="53" r="2.5" fill="#2D3748"/>
+                            <path d="M53 63 Q60 70 67 63" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <!-- Baju Guru -->
+                            <path d="M32 95 Q60 82 88 95 L92 112 L28 112 Z" fill="#64DFDF" stroke="#2D3748" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Data Pengembang -->
+                    <div class="space-y-3 text-center md:text-left flex-grow">
+                        <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">PENGEMBANG MEDIA PEMBELAJARAN INTERAKTIF</div>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-800">Nur Fuji Lestari, S.Pd.</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm pt-2">
+                            <div class="bg-white p-3 rounded-xl border border-blue-200">
+                                <span class="text-gray-500 block text-xs font-bold">Profesi</span>
+                                <strong class="text-gray-800">Guru Sekolah Dasar</strong>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-blue-200">
+                                <span class="text-gray-500 block text-xs font-bold">Satuan Pendidikan</span>
+                                <strong class="text-teal-800">SDN 1 BULOK</strong>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-blue-200">
+                                <span class="text-gray-500 block text-xs font-bold">Mata Pelajaran & Kelas</span>
+                                <strong class="text-gray-800">Bahasa Indonesia • Kelas IV</strong>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-blue-200">
+                                <span class="text-gray-500 block text-xs font-bold">Materi Pokok</span>
+                                <strong class="text-pink-700">Bab V – Bertukar dan Membayar</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ucapan Harapan -->
+                <div class="mt-8 bg-white p-5 rounded-2xl border-3 border-pastel-pink text-center relative">
+                    <span class="text-3xl block mb-1">💌</span>
+                    <p class="font-display font-medium text-lg text-gray-800 italic">
+                        "Semoga media pembelajaran ini dapat membantu peserta didik belajar dengan menyenangkan, aktif, kreatif, dan bermakna."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL PETUNJUK PENGGUNAAN ==================== -->
+    <div id="modal-petunjuk" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="edu-card bg-white max-w-lg w-full p-6 border-4 border-pastel-yellow animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-2xl text-amber-800 flex items-center gap-2">
+                    <span>📖</span>
+                    <span>Petunjuk Petualangan</span>
+                </h3>
+                <button onclick="closeModal('modal-petunjuk')" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 font-bold text-gray-600">✕</button>
+            </div>
+            <div class="space-y-3 text-gray-700 text-sm sm:text-base font-semibold">
+                <div class="flex items-start gap-3 bg-sky-50 p-3 rounded-2xl">
+                    <span class="text-2xl">1️⃣</span>
+                    <p>Klik tombol <strong>MULAI PETUALANGAN</strong> untuk masuk ke Peta Kota Uang yang berisi 7 menu belajar dan bermain.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-pink-50 p-3 rounded-2xl">
+                    <span class="text-2xl">2️⃣</span>
+                    <p>Pelajari <strong>Materi</strong> terlebih dahulu (Membaca, Berdiskusi, Menulis). Gunakan tombol <strong>🔊 Dengarkan</strong> agar Kiko membacakan materi untukmu.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-2xl">
+                    <span class="text-2xl">3️⃣</span>
+                    <p>Berlatih jual-beli dan barter di <strong>Simulasi Pasar Ceria</strong>, lalu buat celengan di menu <strong>Praktikum</strong>.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-emerald-50 p-3 rounded-2xl">
+                    <span class="text-2xl">4️⃣</span>
+                    <p>Kumpulkan <strong>⭐ Bintang</strong> sebanyak-banyaknya dari <strong>Game</strong>, isi <strong>LKPD</strong>, dan selesaikan <strong>Evaluasi</strong>!</p>
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeModal('modal-petunjuk')" class="btn-3d bg-teal-500 text-white font-display font-bold px-8 py-3 rounded-2xl shadow-[0_4px_0_#234E52]">
+                    Siap, Aku Mengerti! 👍
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI ULANG EVALUASI ==================== -->
+    <div id="modal-confirm-eval" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="edu-card bg-white max-w-md w-full p-6 border-4 border-orange-400 text-center animate-pop">
+            <div class="text-5xl mb-3">🤔</div>
+            <h3 class="font-display font-bold text-2xl text-gray-800 mb-2">Ulangi Evaluasi?</h3>
+            <p class="text-gray-600 font-semibold text-sm sm:text-base mb-6">
+                Apakah kamu yakin ingin mengulang pengerjaan soal evaluasi dari awal? Jawabanmu sebelumnya akan diatur ulang.
+            </p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal('modal-confirm-eval')" class="btn-3d bg-gray-200 text-gray-800 font-bold px-5 py-2.5 rounded-2xl shadow-[0_3px_0_#A0AEC0]">
+                    Batal
+                </button>
+                <button onclick="confirmRestartEvaluasi()" class="btn-3d bg-orange-500 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow-[0_3px_0_#9C4221]">
+                    Ya, Ulangi Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKASI BINTANG / PESAN ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-white border-3 border-yellow-400 rounded-2xl p-4 shadow-xl flex items-center gap-3 max-w-sm animate-pop no-print">
+        <span id="toast-icon" class="text-3xl">⭐</span>
+        <div>
+            <h4 id="toast-title" class="font-display font-bold text-gray-800 text-sm">Hebat!</h4>
+            <p id="toast-message" class="text-xs font-semibold text-gray-600">Kamu mendapatkan bintang baru!</p>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT APLIKASI LENGKAP ==================== -->
+    <script>
+        /* =====================================================================
+           1. STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+        ===================================================================== */
+        const STORAGE_KEY = 'mpi_petualangan_cerdas_sdn1bulok_v1';
+
+        let appState = {
+            stars: 0,
+            completedMenus: {
+                materi: false,
+                simulasi: false,
+                praktikum: false,
+                game: false,
+                lkpd: false,
+                evaluasi: false
+            },
+            materiRead: {},
+            soundEnabled: true,
+            bgmEnabled: false,
+            lkpdData: {},
+            evaluasiScore: null
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat penyimpanan lokal:', e);
+            }
+            updateUIProgress();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Gagal menyimpan progres:', e);
+            }
+            updateUIProgress();
+        }
+
+        function addStars(amount, reasonText) {
+            appState.stars += amount;
+            saveState();
+            playSoundEffect('star');
+            showToast(`+${amount} Bintang! ⭐`, reasonText);
+        }
+
+        function completeSection(menuKey, bonusStars = 2) {
+            if (!appState.completedMenus[menuKey]) {
+                appState.completedMenus[menuKey] = true;
+                addStars(bonusStars, `Pos ${menuKey.toUpperCase()} telah diselesaikan!`);
+            } else {
+                showToast('Bagus Sekali! 👍', `Kamu sudah menyelesaikan pos ${menuKey.toUpperCase()}.`);
+                playSoundEffect('correct');
+            }
+            saveState();
+        }
+
+        function updateUIProgress() {
+            // Update Bintang
+            const starEl = document.getElementById('header-star-count');
+            if (starEl) starEl.textContent = appState.stars;
+
+            // Update Progress Bar
+            const keys = Object.keys(appState.completedMenus);
+            const doneCount = keys.filter(k => appState.completedMenus[k]).length;
+            const percent = Math.round((doneCount / keys.length) * 100);
+
+            const bar = document.getElementById('header-progress-bar');
+            const txt = document.getElementById('header-progress-text');
+            if (bar) bar.style.width = `${percent}%`;
+            if (txt) txt.textContent = `${percent}%`;
+
+            // Update Badge Selesai pada Menu Utama
+            keys.forEach(k => {
+                const badge = document.getElementById(`badge-done-${k}`);
+                if (badge) {
+                    if (appState.completedMenus[k]) badge.classList.remove('hidden');
+                    else badge.classList.add('hidden');
+                }
+            });
+
+            // Update Label Tombol Suara & Musik
+            updateAudioButtonsUI();
+        }
+
+        /* =====================================================================
+           2. SISTEM AUDIO: WEB SPEECH API (NARATOR) & WEB AUDIO API (SFX + BGM)
+        ===================================================================== */
+        let audioCtx = null;
+        let bgmInterval = null;
+        let bgmStep = 0;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Penghenti narasi suara sebelumnya saat pindah halaman
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // Pembaca teks Bahasa Indonesia menggunakan Web Speech API
+        function speakText(text) {
+            if (!appState.soundEnabled) {
+                showToast('Suara Sedang Mati 🔇', 'Aktifkan tombol Suara: ON di atas untuk mendengar narasi.');
+                return;
+            }
+            if (!('speechSynthesis' in window)) {
+                showToast('Info Audio', 'Browser ini tidak mendukung suara narator otomatis.');
+                return;
+            }
+
+            stopSpeech();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.95; // Sedikit lebih jelas untuk anak SD
+            utterance.pitch = 1.1; // Nada ramah
+
+            // Cari suara bahasa Indonesia terbaik
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+            if (idVoice) {
+                utterance.voice = idVoice;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakGreeting() {
+            const greeting = "Halo, teman-teman! Selamat datang di Kota Uang. Hari ini kita akan berpetualang mengenal kegiatan bertukar, membayar, dan menabung. Siap menjadi anak cerdas? Yuk, mulai petualangan kita!";
+            speakText(greeting);
+        }
+
+        // Efek suara sintetis (Benar, Salah, Klik, Bintang)
+        function playSoundEffect(type) {
+            if (!appState.soundEnabled) return;
+            initAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.linearRampToValueAtTime(170, now + 0.28);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'star') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, now); // D5
+                osc.frequency.setValueAtTime(880, now + 0.12); // A5
+                osc.frequency.setValueAtTime(1174.66, now + 0.24); // D6
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            }
+        }
+
+        // Musik Latar Ceria Ringan (Pentatonik Anak)
+        function toggleBGM() {
+            appState.bgmEnabled = !appState.bgmEnabled;
+            if (appState.bgmEnabled) {
+                startBGM();
+                showToast('Musik Latar ON 🎵', 'Musik ceria Kota Uang diputar.');
+            } else {
+                stopBGM();
+                showToast('Musik Latar OFF 🔇', 'Musik latar dimatikan.');
+            }
+            saveState();
+        }
+
+        function startBGM() {
+            initAudioContext();
+            if (bgmInterval) clearInterval(bgmInterval);
+            // Melodi ceria sederhana (C major pentatonic)
+            const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392.00];
+            bgmStep = 0;
+            bgmInterval = setInterval(() => {
+                if (!appState.bgmEnabled || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[bgmStep % notes.length], now);
+                gain.gain.setValueAtTime(0.035, now); // Volume lembut agar tidak mengganggu narator
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.36);
+                bgmStep++;
+            }, 450);
+        }
+
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            if (!appState.soundEnabled) {
+                stopSpeech();
+            } else {
+                playSoundEffect('click');
+            }
+            saveState();
+        }
+
+        function updateAudioButtonsUI() {
+            // Header buttons
+            const sIcon = document.getElementById('sound-icon');
+            const sLabel = document.getElementById('sound-label');
+            if (sIcon) sIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+            if (sLabel) sLabel.textContent = appState.soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+
+            const bIcon = document.getElementById('bgm-icon');
+            const bLabel = document.getElementById('bgm-label');
+            if (bIcon) bIcon.textContent = appState.bgmEnabled ? '🎶' : '🎵';
+            if (bLabel) bLabel.textContent = appState.bgmEnabled ? 'Musik: ON' : 'Musik: OFF';
+
+            // Splash buttons
+            const ssIcon = document.getElementById('splash-sound-icon');
+            const ssText = document.getElementById('splash-sound-text');
+            if (ssIcon) ssIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+            if (ssText) ssText.textContent = appState.soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+
+            const sbIcon = document.getElementById('splash-bgm-icon');
+            const sbText = document.getElementById('splash-bgm-text');
+            if (sbIcon) sbIcon.textContent = appState.bgmEnabled ? '🎶' : '🎵';
+            if (sbText) sbText.textContent = appState.bgmEnabled ? 'Musik: ON' : 'Musik: OFF';
+        }
+
+        /* =====================================================================
+           3. NAVIGASI HALAMAN & MODAL
+        ===================================================================== */
+        function navigateTo(pageId) {
+            stopSpeech(); // Hentikan narasi sebelumnya
+            playSoundEffect('click');
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            const navbar = document.getElementById('top-navbar');
+            if (pageId === 'pembuka') {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Inisialisasi konten halaman saat dibuka
+            if (pageId === 'materi') renderMateri();
+            if (pageId === 'simulasi') renderSimulasi();
+            if (pageId === 'praktikum') initPraktikum();
+            if (pageId === 'game') startGame(1);
+            if (pageId === 'lkpd') loadLKPDInputs();
+            if (pageId === 'evaluasi') renderEvaluasi();
+        }
+
+        function startAdventure() {
+            initAudioContext();
+            navigateTo('menu-utama');
+            speakText("Ayo pilih pos petualanganmu di Kota Uang!");
+        }
+
+        function openModal(id) {
+            playSoundEffect('click');
+            const m = document.getElementById(id);
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function closeModal(id) {
+            playSoundEffect('click');
+            const m = document.getElementById(id);
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        /* =====================================================================
+           4. DATA & LOGIKA MENU MATERI (MEMBACA, BERDISKUSI, MENULIS)
+        ===================================================================== */
+        const MATERI_DATA = [
+            {
+                category: 'A. MEMBACA',
+                topics: [
+                    {
+                        id: 'membaca-1',
+                        title: '1. Ditukar dengan Apa? (Barter)',
+                        illustration: `
+                            <svg viewBox="0 0 320 130" class="w-full max-w-md mx-auto">
+                                <rect width="320" height="130" rx="16" fill="#E0FBF9"/>
+                                <!-- Anak 1 bawa Pisang -->
+                                <circle cx="75" cy="45" r="18" fill="#FDE68A" stroke="#2D3748" stroke-width="2.5"/>
+                                <rect x="57" y="65" width="36" height="42" rx="10" fill="#FF8FA3" stroke="#2D3748" stroke-width="2.5"/>
+                                <text x="75" y="122" font-size="11" font-weight="bold" fill="#2D3748" text-anchor="middle">Budi (Pisang 🍌)</text>
+                                <!-- Panah Tukar -->
+                                <path d="M120 55 L195 55" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                                <polygon points="195,48 208,55 195,62" fill="#D97706"/>
+                                <path d="M200 75 L125 75" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+                                <polygon points="125,68 112,75 125,82" fill="#059669"/>
+                                <text x="160" y="42" font-family="Fredoka" font-size="13" font-weight="bold" fill="#B45309" text-anchor="middle">BARTER</text>
+                                <!-- Anak 2 bawa Ikan -->
+                                <circle cx="245" cy="45" r="18" fill="#FDE68A" stroke="#2D3748" stroke-width="2.5"/>
+                                <rect x="227" y="65" width="36" height="42" rx="10" fill="#64DFDF" stroke="#2D3748" stroke-width="2.5"/>
+                                <text x="245" y="122" font-size="11" font-weight="bold" fill="#2D3748" text-anchor="middle">Sari (Ikan 🐟)</text>
+                            </svg>
+                        `,
+                        explanation: `
+                            <p class="mb-3">Pada zaman dahulu, manusia belum mengenal uang. Untuk memenuhi kebutuhan hidupnya, orang-orang melakukan kegiatan tukar-menukar barang yang disebut <strong>barter</strong>.</p>
+                            <p class="mb-3">Dalam cerita <em>"Ditukar dengan Apa?"</em>, para hewan di hutan melakukan barter. Misalnya, Ka Kancil menukar jagungnya dengan kangkung milik Bebek. Namun, barter memiliki kesulitan: kita harus mencari orang yang mau menukar barangnya dan saling membutuhkan barang tersebut.</p>
+                            <p>Oleh karena itu, manusia menciptakan <strong>uang</strong> sebagai alat pembayaran yang sah dan mudah digunakan oleh semua orang.</p>
+                        `,
+                        example: 'Contoh di sekolah: Edo memiliki dua buah penghapus dan tidak punya pensil, sedangkan Beni memiliki dua pensil dan tidak punya penghapus. Mereka sepakat menukar 1 penghapus dengan 1 pensil.',
+                        summary: 'Barter adalah kegiatan tukar-menukar barang dengan barang tanpa menggunakan uang. Karena barter sering menemui kesulitan dalam menyamakan nilai dan kebutuhan, maka diciptakanlah uang.',
+                        question: {
+                            q: 'Apa yang dimaksud dengan kegiatan barter?',
+                            options: [
+                                'Membeli barang menggunakan kartu ATM',
+                                'Tukar-menukar barang dengan barang tanpa menggunakan uang',
+                                'Menyimpan uang di dalam celengan tanah liat'
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 'membaca-2',
+                        title: '2. Memahami Infografik Uang Rupiah',
+                        illustration: `
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-amber-50 p-4 rounded-2xl border-2 border-amber-300 text-center">
+                                <div class="bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="text-3xl mb-1">👀</div>
+                                    <div class="font-display font-bold text-amber-800">1. DILIHAT</div>
+                                    <p class="text-xs text-gray-600 mt-1">Warna uang terlihat terang dan jelas. Terdapat benang pengaman yang ditanam pada kertas uang.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="text-3xl mb-1">✋</div>
+                                    <div class="font-display font-bold text-amber-800">2. DIRABA</div>
+                                    <p class="text-xs text-gray-600 mt-1">Akan terasa kasar saat jari meraba gambar utama, lambang Garuda Pancasila, dan angka nominal.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="text-3xl mb-1">🔦</div>
+                                    <div class="font-display font-bold text-amber-800">3. DITERAWANG</div>
+                                    <p class="text-xs text-gray-600 mt-1">Jika diarahkan ke cahaya, akan terlihat tanda air (watermark) gambar pahlawan nasional.</p>
+                                </div>
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3"><strong>Infografik</strong> adalah penyajian informasi penting yang memadukan teks singkat dengan gambar menarik agar mudah dipahami pembaca.</p>
+                            <p class="mb-3">Mata uang resmi negara Indonesia adalah <strong>Rupiah (Rp)</strong> yang diterbitkan oleh <strong>Bank Indonesia (BI)</strong>. Uang rupiah terdiri atas dua jenis, yaitu <strong>uang logam (koin)</strong> dan <strong>uang kertas</strong>.</p>
+                            <p>Untuk memastikan uang kertas yang kita terima asli, Bank Indonesia mengajarkan cara <strong>3D: Dilihat, Diraba, dan Diterawang</strong>.</p>
+                        `,
+                        example: 'Contoh sehari-hari: Saat menerima kembalian uang Rp10.000 dari pedagang di kantin, kita dapat meraba angka 10.000 yang terasa sedikit kasar sebagai tanda uang asli.',
+                        summary: 'Infografik menyajikan informasi secara visual dan ringkas. Keaslian uang kertas rupiah dapat dikenali dengan metode 3D: Dilihat, Diraba, dan Diterawang.',
+                        question: {
+                            q: 'Cara mengenali keaslian uang kertas rupiah yang diajarkan Bank Indonesia adalah...',
+                            options: [
+                                '3M: Mencuci, Menjemur, Melipat',
+                                '3D: Dilihat, Diraba, Diterawang',
+                                '3B: Membeli, Berbagi, Bertukar'
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 'membaca-3',
+                        title: '3. Ayo Menabung!',
+                        illustration: `
+                            <svg viewBox="0 0 320 120" class="w-full max-w-md mx-auto">
+                                <rect width="320" height="120" rx="16" fill="#E8FDF0"/>
+                                <circle cx="160" cy="68" r="36" fill="#FF8FA3" stroke="#2D3748" stroke-width="3"/>
+                                <ellipse cx="145" cy="36" rx="7" ry="12" fill="#FF8FA3" stroke="#2D3748" stroke-width="2.5"/>
+                                <ellipse cx="175" cy="36" rx="7" ry="12" fill="#FF8FA3" stroke="#2D3748" stroke-width="2.5"/>
+                                <circle cx="148" cy="62" r="3" fill="#2D3748"/>
+                                <circle cx="172" cy="62" r="3" fill="#2D3748"/>
+                                <ellipse cx="160" cy="73" rx="10" ry="7" fill="#FFB3C1" stroke="#2D3748" stroke-width="2"/>
+                                <circle cx="160" cy="18" r="12" fill="#FFD166" stroke="#B7791F" stroke-width="2"/>
+                                <text x="160" y="22" font-size="10" font-weight="bold" fill="#744210" text-anchor="middle">Rp</text>
+                            </svg>
+                        `,
+                        explanation: `
+                            <p class="mb-3"><strong>Menabung</strong> adalah kegiatan menyisihkan sebagian uang yang kita miliki untuk disimpan dan digunakan di masa depan.</p>
+                            <p class="mb-3">Untuk menemukan informasi penting dari sebuah bacaan tentang menabung, kita dapat menggunakan kata tanya <strong>ADIKSIMBA</strong> (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana).</p>
+                            <p>Menabung tidak harus menunggu uang banyak. Menyisihkan Rp1.000 atau Rp2.000 setiap hari secara rutin lama-kelamaan akan menjadi bukit!</p>
+                        `,
+                        example: 'Contoh sehari-hari: Rina mendapat uang saku Rp5.000. Ia membelanjakan Rp3.000 untuk jajan sehat dan memasukkan Rp2.000 ke dalam celengan di rumahnya.',
+                        summary: 'Menabung berarti menyisihkan sebagian uang secara rutin. Informasi penting bacaan dapat ditemukan dengan pertanyaan Apa, Siapa, Di mana, Kapan, Mengapa, dan Bagaimana.',
+                        question: {
+                            q: 'Sikap yang tepat saat mendapat uang saku dari orang tua adalah...',
+                            options: [
+                                'Menghabiskan seluruh uang untuk membeli mainan',
+                                'Menyisihkan sebagian uang untuk ditabung',
+                                'Membuang uang koin karena nilainya kecil'
+                            ],
+                            correct: 1
+                        }
+                    }
+                ]
+            },
+            {
+                category: 'B. BERDISKUSI',
+                topics: [
+                    {
+                        id: 'diskusi-1',
+                        title: '1. Cara dan Guna Menabung',
+                        illustration: `
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                                <div class="bg-pink-50 p-3 rounded-2xl border-2 border-pink-200">
+                                    <div class="text-3xl">🐷</div>
+                                    <div class="font-bold text-xs mt-1 text-pink-900">Di Celengan Rumah</div>
+                                </div>
+                                <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200">
+                                    <div class="text-3xl">🏫</div>
+                                    <div class="font-bold text-xs mt-1 text-teal-900">Tabungan Sekolah</div>
+                                </div>
+                                <div class="bg-yellow-50 p-3 rounded-2xl border-2 border-yellow-200">
+                                    <div class="text-3xl">🏦</div>
+                                    <div class="font-bold text-xs mt-1 text-amber-900">Menabung di Bank</div>
+                                </div>
+                                <div class="bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-200">
+                                    <div class="text-3xl">📒</div>
+                                    <div class="font-bold text-xs mt-1 text-emerald-900">Mencatat Keuangan</div>
+                                </div>
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3">Banyak cara mudah yang bisa dilakukan siswa kelas IV SD untuk menabung:</p>
+                            <ul class="list-disc list-inside space-y-1.5 mb-3">
+                                <li><strong>Menabung di celengan:</strong> Cocok untuk menyimpan uang receh atau sisa uang saku harian.</li>
+                                <li><strong>Menabung di sekolah:</strong> Menitipkan uang tabungan kepada wali kelas setiap minggu.</li>
+                                <li><strong>Menabung di bank:</strong> Uang tersimpan sangat aman dan tercatat di buku tabungan.</li>
+                            </ul>
+                            <p><strong>Guna (Manfaat) Menabung:</strong> Melatih hidup hemat, memiliki dana cadangan saat kebutuhan mendesak, dan bisa membeli barang impian tanpa merepotkan orang tua.</p>
+                        `,
+                        example: 'Contoh sehari-hari: Dika ingin membeli tas sekolah baru. Ia menabung di wali kelas setiap hari Senin dan Kamis hingga tabungannya cukup.',
+                        summary: 'Menabung dapat dilakukan di celengan, sekolah, maupun bank. Manfaat menabung adalah melatih hidup hemat, mandiri, dan menyiapkan dana untuk kebutuhan masa depan.',
+                        question: {
+                            q: 'Berikut ini yang merupakan manfaat dari kebiasaan menabung adalah...',
+                            options: [
+                                'Membuat kita menjadi anak yang boros',
+                                'Melatih hidup hemat dan memiliki simpanan untuk masa depan',
+                                'Uang menjadi cepat habis'
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 'diskusi-2',
+                        title: '2. Etika Berdiskusi & Menghargai Pendapat',
+                        illustration: `
+                            <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200 flex items-center justify-around text-center">
+                                <div><span class="text-3xl">🙋‍♂️</span><p class="text-xs font-bold mt-1">Acungkan Tangan</p></div>
+                                <div><span class="text-3xl">🗣️</span><p class="text-xs font-bold mt-1">Bicara Santun</p></div>
+                                <div><span class="text-3xl">👂</span><p class="text-xs font-bold mt-1">Dengarkan Teman</p></div>
+                                <div><span class="text-3xl">🤝</span><p class="text-xs font-bold mt-1">Hargai Perbedaan</p></div>
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3">Saat berdiskusi bersama teman kelompok tentang cara membuat celengan atau tempat menabung yang paling baik, setiap anak boleh menyampaikan pendapatnya.</p>
+                            <p class="mb-3">Agar diskusi berjalan rukun dan menyenangkan, kita harus mematuhi aturan diskusi:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Mengacungkan tangan sebelum berbicara.</li>
+                                <li>Menyampaikan pendapat dengan bahasa yang sopan dan jelas.</li>
+                                <li>Tidak memotong pembicaraan teman yang sedang berpendapat.</li>
+                                <li>Menghargai pendapat teman meskipun berbeda dengan pendapat kita.</li>
+                            </ul>
+                        `,
+                        example: 'Contoh kalimat santun saat berdiskusi: "Menurut pendapat saya, menabung di bank lebih aman karena uang tidak mudah hilang. Bagaimana pendapat teman-teman?"',
+                        summary: 'Dalam berdiskusi, kita harus berani menyampaikan pendapat dengan santun serta mendengarkan dan menghargai pendapat teman tanpa memotong pembicaraannya.',
+                        question: {
+                            q: 'Jika pendapat temanmu berbeda dengan pendapatmu saat diskusi kelompok, sikapmu sebaiknya...',
+                            options: [
+                                'Memarahi teman tersebut agar mengikuti pendapat kita',
+                                'Menghargai pendapatnya dan bermusyawarah dengan baik',
+                                'Meninggalkan kelompok diskusi'
+                            ],
+                            correct: 1
+                        }
+                    }
+                ]
+            },
+            {
+                category: 'C. MENULIS',
+                topics: [
+                    {
+                        id: 'menulis-1',
+                        title: '1. Cara Penulisan Nilai Uang Rupiah',
+                        illustration: `
+                            <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-300 space-y-2">
+                                <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border border-emerald-200">
+                                    <span class="text-sm font-bold text-gray-600">Lima ribu rupiah</span>
+                                    <span class="font-display font-bold text-lg text-emerald-700">Rp5.000,00</span>
+                                </div>
+                                <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border border-emerald-200">
+                                    <span class="text-sm font-bold text-gray-600">Dua puluh lima ribu rupiah</span>
+                                    <span class="font-display font-bold text-lg text-emerald-700">Rp25.000,00</span>
+                                </div>
+                                <div class="text-xs text-emerald-900 font-bold pt-1">
+                                    ⚠️ Aturan EYD: Tidak ada spasi antara "Rp" dan angka! Gunakan titik (.) pemisah ribuan dan koma nol-nol (,00) di akhir.
+                                </div>
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3">Berdasarkan Pedoman Umum Ejaan Bahasa Indonesia (EYD), penulisan nilai uang rupiah yang benar memiliki aturan khusus:</p>
+                            <ol class="list-decimal list-inside space-y-1.5 mb-3">
+                                <li>Huruf <strong>R</strong> ditulis kapital dan <strong>p</strong> ditulis kecil (<strong>Rp</strong>).</li>
+                                <li><strong>Tidak diberi tanda titik</strong> setelah Rp dan <strong>tidak diberi spasi</strong> sebelum angka.</li>
+                                <li>Gunakan <strong>tanda titik (.)</strong> untuk memisahkan setiap tiga angka dari belakang (ribuan).</li>
+                                <li>Tambahkan tanda koma dan dua angka nol (<strong>,00</strong>) di bagian akhir untuk menunjukkan nilai sen.</li>
+                            </ol>
+                        `,
+                        example: 'Penulisan BENAR: Rp10.000,00 (dibaca: sepuluh ribu rupiah). Penulisan SALAH: Rp. 10.000,- atau Rp 10000.',
+                        summary: 'Penulisan nilai uang rupiah yang baku diawali simbol Rp tanpa spasi, menggunakan titik sebagai pemisah ribuan, dan diakhiri ,00 (contoh: Rp5.000,00).',
+                        question: {
+                            q: 'Manakah penulisan nilai uang "tiga ribu rupiah" yang sesuai dengan kaidah Bahasa Indonesia yang benar?',
+                            options: [
+                                'Rp. 3.000,-',
+                                'Rp3.000,00',
+                                'Rp 3000'
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 'menulis-2',
+                        title: '2. Menulis Teks Prosedur (Cara Menabung di Bank)',
+                        illustration: `
+                            <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-300 grid grid-cols-1 sm:grid-cols-4 gap-2 text-center text-xs">
+                                <div class="bg-white p-2.5 rounded-xl"><strong>1. Datang ke Bank</strong><br>Didampingi orang tua bawa KTP & KK.</div>
+                                <div class="bg-white p-2.5 rounded-xl"><strong>2. Isi Formulir</strong><br>Mengisi formulir pembukaan rekening.</div>
+                                <div class="bg-white p-2.5 rounded-xl"><strong>3. Setor Uang</strong><br>Menyerahkan uang setoran awal ke teller.</div>
+                                <div class="bg-white p-2.5 rounded-xl"><strong>4. Terima Buku</strong><br>Mendapatkan buku tabungan & kartu.</div>
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3"><strong>Teks prosedur</strong> adalah teks yang berisi langkah-langkah atau tahapan untuk melakukan suatu kegiatan secara berurutan agar mencapai tujuan dengan tepat.</p>
+                            <p class="mb-3">Ciri-ciri teks prosedur:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Menggunakan kalimat perintah atau ajakan (contoh: <em>Siapkan, Masukkan, Isilah</em>).</li>
+                                <li>Disusun secara berurutan dari awal sampai akhir (langkah 1, 2, 3, dst.).</li>
+                                <li>Menggunakan kata penghubung urutan seperti <em>pertama, kedua, selanjutnya, lalu, terakhir</em>.</li>
+                            </ul>
+                        `,
+                        example: 'Contoh teks prosedur singkat: "Cara Menabung di Bank untuk Pelajar: Pertama, datanglah ke bank bersama orang tua. Kedua, isilah formulir pendaftaran. Ketiga, setorkan uang tabungan ke petugas teller."',
+                        summary: 'Teks prosedur menjelaskan langkah-langkah melakukan sesuatu secara urut dan jelas menggunakan kalimat perintah dan kata penghubung urutan.',
+                        question: {
+                            q: 'Teks yang berisi langkah-langkah berurutan untuk membuat atau melakukan sesuatu disebut...',
+                            options: [
+                                'Teks puisi',
+                                'Teks prosedur',
+                                'Teks dongeng'
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 'menulis-3',
+                        title: '3. Menulis Cerita Pengalaman Menabung',
+                        illustration: `
+                            <div class="bg-pink-50 p-4 rounded-2xl border-2 border-pink-300 text-sm text-gray-700 italic">
+                                "Setiap hari aku menyisihkan Rp2.000,00 dari uang sakuku ke dalam celengan botol. Setelah tiga bulan, celenganku penuh! Aku sangat senang karena bisa membeli buku cerita dan kotak pensil baru dari hasil tabunganku sendiri."
+                            </div>
+                        `,
+                        explanation: `
+                            <p class="mb-3">Kamu dapat menuliskan pengalaman pribadimu saat menabung menjadi sebuah cerita yang menarik! Agar ceritamu runtut, ikuti kerangka berikut:</p>
+                            <ul class="list-disc list-inside space-y-1.5">
+                                <li><strong>Bagian Awal:</strong> Kapan kamu mulai menabung dan di mana kamu menyimpan uangmu?</li>
+                                <li><strong>Bagian Tengah:</strong> Berapa uang yang kamu tabung setiap hari dan bagaimana caramu menahan keinginan jajan berlebihan?</li>
+                                <li><strong>Bagian Akhir:</strong> Bagaimana perasaanmu saat tabunganmu terkumpul dan digunakan untuk apa uang tersebut?</li>
+                            </ul>
+                        `,
+                        example: 'Tips menulis: Gunakan huruf kapital pada awal kalimat dan nama orang/tempat, serta akhiri kalimat dengan tanda titik (.).',
+                        summary: 'Cerita pengalaman menabung ditulis secara runtut mulai dari awal niat menabung, proses menyisihkan uang, hingga hasil dan perasaan bangga saat tabungan tercapai.',
+                        question: {
+                            q: 'Hal yang perlu diceritakan pada bagian akhir cerita pengalaman menabung adalah...',
+                            options: [
+                                'Perasaan bangga dan barang bermanfaat yang dibeli dari tabungan',
+                                'Cara membuang celengan yang rusak',
+                                'Daftar harga makanan di kantin'
+                            ],
+                            correct: 0
+                        }
+                    }
+                ]
+            }
+        ];
+
+        let currentMateriCat = 0;
+        let currentMateriTopic = 0;
+
+        function selectMateriCategory(catIdx) {
+            playSoundEffect('click');
+            stopSpeech();
+            currentMateriCat = catIdx;
+            currentMateriTopic = 0;
+            renderMateri();
+        }
+
+        function selectMateriTopic(topicIdx) {
+            playSoundEffect('click');
+            stopSpeech();
+            currentMateriTopic = topicIdx;
+            renderMateri();
+        }
+
+        function renderMateri() {
+            // Update tampilan tombol kategori
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`tab-materi-${i}`);
+                if (i === currentMateriCat) {
+                    btn.className = 'btn-3d bg-pastel-sky text-teal-950 border-3 border-teal-500 p-3 sm:p-4 rounded-2xl font-display font-bold text-sm sm:text-lg shadow-[0_4px_0_#2B9393] flex flex-col sm:flex-row items-center justify-center gap-2';
+                } else {
+                    btn.className = 'btn-3d bg-white text-gray-600 border-3 border-gray-200 p-3 sm:p-4 rounded-2xl font-display font-bold text-sm sm:text-lg shadow-[0_4px_0_#CBD5E0] flex flex-col sm:flex-row items-center justify-center gap-2';
+                }
+            }
+
+            const categoryObj = MATERI_DATA[currentMateriCat];
+            const subtopicsDiv = document.getElementById('materi-subtopics');
+            subtopicsDiv.innerHTML = categoryObj.topics.map((t, idx) => `
+                <button onclick="selectMateriTopic(${idx})" class="btn-3d px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm border-2 ${idx === currentMateriTopic ? 'bg-pastel-yellow text-yellow-950 border-yellow-500 shadow-[0_3px_0_#D69E2E]' : 'bg-white text-gray-700 border-gray-200'}">
+                    ${t.title}
+                </button>
+            `).join('');
+
+            const topic = categoryObj.topics[currentMateriTopic];
+            // Tandai materi ini telah dibaca
+            appState.materiRead[topic.id] = true;
+            // Cek jika sudah baca minimal 3 subtopik, tandai pos materi selesai
+            if (Object.keys(appState.materiRead).length >= 3 && !appState.completedMenus.materi) {
+                completeSection('materi', 3);
+            } else {
+                saveState();
+            }
+
+            // Bersihkan tag HTML untuk pembacaan suara narator
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = `${topic.title}. ${topic.explanation} ${topic.example}. Rangkuman: ${topic.summary}`;
+            const plainNarration = tempDiv.textContent.replace(/\s+/g, ' ').trim();
+
+            const container = document.getElementById('materi-content-container');
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold text-teal-600 uppercase">${categoryObj.category}</span>
+                        <h3 class="font-display font-bold text-2xl text-gray-800">${topic.title}</h3>
+                    </div>
+                    <button onclick="speakText(\`${plainNarration.replace(/`/g, "'").replace(/"/g, "'")}\`)" class="btn-3d bg-pastel-pink hover:bg-pink-400 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#D53F8C] flex items-center gap-2">
+                        <span>🔊</span>
+                        <span>Dengarkan Materi</span>
+                    </button>
+                </div>
+
+                <!-- Ilustrasi Materi -->
+                <div class="mb-6">
+                    ${topic.illustration}
+                </div>
+
+                <!-- Penjelasan Lengkap -->
+                <div class="text-gray-700 text-base sm:text-lg leading-relaxed mb-5">
+                    ${topic.explanation}
+                </div>
+
+                <!-- Kotak Contoh Kehidupan Sehari-hari -->
+                <div class="bg-pastel-yellowLight/70 border-l-4 border-yellow-500 p-4 rounded-r-2xl mb-5">
+                    <h4 class="font-display font-bold text-amber-900 text-base mb-1">🌟 Contoh dalam Kehidupan Sehari-hari:</h4>
+                    <p class="text-gray-700 font-semibold text-sm sm:text-base">${topic.example}</p>
+                </div>
+
+                <!-- Kotak Rangkuman -->
+                <div class="bg-pastel-mintLight/70 border-l-4 border-emerald-500 p-4 rounded-r-2xl mb-6">
+                    <h4 class="font-display font-bold text-emerald-900 text-base mb-1">📌 Rangkuman Materi:</h4>
+                    <p class="text-gray-700 font-semibold text-sm sm:text-base">${topic.summary}</p>
+                </div>
+
+                <!-- Pertanyaan Pemahaman Cepat -->
+                <div class="bg-sky-50 border-2 border-sky-300 p-5 rounded-2xl mb-6">
+                    <h4 class="font-display font-bold text-teal-900 text-lg mb-2">❓ Cek Pemahamanmu:</h4>
+                    <p class="font-bold text-gray-800 mb-3">${topic.question.q}</p>
+                    <div class="space-y-2">
+                        ${topic.question.options.map((opt, oIdx) => `
+                            <button onclick="checkMateriQuiz(${oIdx}, ${topic.question.correct})" class="w-full text-left p-3 rounded-xl bg-white hover:bg-teal-100 border-2 border-sky-200 font-bold text-sm sm:text-base text-gray-800 transition-colors">
+                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="materi-quiz-feedback" class="hidden mt-3 p-3 rounded-xl font-bold text-sm"></div>
+                </div>
+
+                <!-- Navigasi Sebelumnya & Selanjutnya -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="prevMateriTopic()" class="btn-3d bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-5 py-3 rounded-2xl shadow-[0_4px_0_#CBD5E0]">
+                        ⬅️ Materi Sebelumnya
+                    </button>
+                    <button onclick="nextMateriTopic()" class="btn-3d bg-teal-500 hover:bg-teal-600 text-white font-display font-bold px-5 py-3 rounded-2xl shadow-[0_4px_0_#234E52]">
+                        Materi Selanjutnya ➡️
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkMateriQuiz(selectedIdx, correctIdx) {
+            const fb = document.getElementById('materi-quiz-feedback');
+            fb.classList.remove('hidden');
+            if (selectedIdx === correctIdx) {
+                playSoundEffect('correct');
+                fb.className = 'mt-3 p-3 rounded-xl font-bold text-sm bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fb.innerHTML = '🎉 Hebat sekali! Jawabanmu benar! Kamu memahami materi ini dengan baik.';
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-3 p-3 rounded-xl font-bold text-sm bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = '😊 Hampir tepat! Coba baca kembali rangkuman di atas, lalu pilih jawaban yang paling sesuai ya.';
+            }
+        }
+
+        function nextMateriTopic() {
+            const topics = MATERI_DATA[currentMateriCat].topics;
+            if (currentMateriTopic < topics.length - 1) {
+                selectMateriTopic(currentMateriTopic + 1);
+            } else if (currentMateriCat < MATERI_DATA.length - 1) {
+                selectMateriCategory(currentMateriCat + 1);
+            } else {
+                completeSection('materi', 3);
+                showToast('Selamat! 🎉', 'Kamu telah membaca seluruh materi Bab V!');
+            }
+        }
+
+        function prevMateriTopic() {
+            if (currentMateriTopic > 0) {
+                selectMateriTopic(currentMateriTopic - 1);
+            } else if (currentMateriCat > 0) {
+                currentMateriCat--;
+                currentMateriTopic = MATERI_DATA[currentMateriCat].topics.length - 1;
+                renderMateri();
+            }
+        }
+
+        /* =====================================================================
+           5. LOGIKA MENU SIMULASI ("PASAR CERIA" & BARTER)
+        ===================================================================== */
+        const PASAR_ITEMS = [
+            { id: 'pensil', name: 'Pensil', price: 3000, icon: '✏️', color: 'bg-yellow-50 border-yellow-300' },
+            { id: 'buku', name: 'Buku Tulis', price: 5000, icon: '📘', color: 'bg-sky-50 border-sky-300' },
+            { id: 'penghapus', name: 'Penghapus', price: 2000, icon: '🧽', color: 'bg-pink-50 border-pink-300' },
+            { id: 'penggaris', name: 'Penggaris', price: 4000, icon: '📏', color: 'bg-emerald-50 border-emerald-300' },
+            { id: 'tas', name: 'Tas Sekolah', price: 25000, icon: '🎒', color: 'bg-purple-50 border-purple-300' }
+        ];
+
+        const RUPIAH_MONEY = [
+            { value: 1000, label: 'Rp1.000', bg: 'bg-lime-100 border-lime-500 text-lime-900' },
+            { value: 2000, label: 'Rp2.000', bg: 'bg-stone-200 border-stone-500 text-stone-900' },
+            { value: 5000, label: 'Rp5.000', bg: 'bg-amber-100 border-amber-500 text-amber-900' },
+            { value: 10000, label: 'Rp10.000', bg: 'bg-purple-100 border-purple-500 text-purple-900' },
+            { value: 20000, label: 'Rp20.000', bg: 'bg-emerald-100 border-emerald-500 text-emerald-900' },
+            { value: 50000, label: 'Rp50.000', bg: 'bg-blue-100 border-blue-500 text-blue-900' }
+        ];
+
+        let simRole = 'pembeli';
+        let simCart = [];
+        let simPaidAmount = 0;
+        let simCustomerPaid = 10000; // Uang yang diserahkan pembeli virtual saat mode penjual
+
+        function formatRupiah(num) {
+            return 'Rp' + num.toLocaleString('id-ID');
+        }
+
+        function switchSimMode(mode) {
+            playSoundEffect('click');
+            const jbBtn = document.getElementById('sim-mode-jualbeli');
+            const btBtn = document.getElementById('sim-mode-barter');
+            const jbPanel = document.getElementById('simulasi-jualbeli-panel');
+            const btPanel = document.getElementById('simulasi-barter-panel');
+
+            if (mode === 'jualbeli') {
+                jbBtn.className = 'btn-3d bg-pastel-yellow text-yellow-950 border-3 border-yellow-500 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#D69E2E]';
+                btBtn.className = 'btn-3d bg-white text-gray-700 border-3 border-gray-300 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#CBD5E0]';
+                jbPanel.classList.remove('hidden');
+                btPanel.classList.add('hidden');
+            } else {
+                btBtn.className = 'btn-3d bg-pastel-pink text-white border-3 border-pink-500 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#D53F8C]';
+                jbBtn.className = 'btn-3d bg-white text-gray-700 border-3 border-gray-300 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-[0_4px_0_#CBD5E0]';
+                btPanel.classList.remove('hidden');
+                jbPanel.classList.add('hidden');
+                updateBarterPreview();
+            }
+        }
+
+        function setSimRole(role) {
+            playSoundEffect('click');
+            simRole = role;
+            simCart = [];
+            simPaidAmount = 0;
+
+            const btnPembeli = document.getElementById('role-pembeli');
+            const btnPenjual = document.getElementById('role-penjual');
+
+            if (role === 'pembeli') {
+                btnPembeli.className = 'btn-3d bg-teal-500 text-white px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#234E52]';
+                btnPenjual.className = 'btn-3d bg-white text-gray-700 border-2 border-gray-300 px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#CBD5E0]';
+            } else {
+                btnPenjual.className = 'btn-3d bg-teal-500 text-white px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#234E52]';
+                btnPembeli.className = 'btn-3d bg-white text-gray-700 border-2 border-gray-300 px-4 py-2.5 rounded-2xl font-bold shadow-[0_4px_0_#CBD5E0]';
+                // Otomatis pilih 1-2 barang untuk dibeli pelanggan virtual
+                simCart = [PASAR_ITEMS[0], PASAR_ITEMS[1]]; // Pensil 3000 + Buku 5000 = 8000
+                simCustomerPaid = 10000;
+            }
+            renderSimulasi();
+        }
+
+        function addToSimCart(itemId) {
+            playSoundEffect('click');
+            const item = PASAR_ITEMS.find(i => i.id === itemId);
+            if (item) {
+                simCart.push(item);
+                if (simRole === 'penjual') {
+                    const total = simCart.reduce((acc, cur) => acc + cur.price, 0);
+                    // Tentukan uang pelanggan lebih besar dari total
+                    if (total <= 5000) simCustomerPaid = 5000;
+                    else if (total <= 10000) simCustomerPaid = 10000;
+                    else if (total <= 20000) simCustomerPaid = 20000;
+                    else if (total <= 50000) simCustomerPaid = 50000;
+                    else simCustomerPaid = Math.ceil(total / 10000) * 10000;
+                }
+                renderSimulasi();
+            }
+        }
+
+        function clearSimCart() {
+            playSoundEffect('click');
+            simCart = [];
+            simPaidAmount = 0;
+            renderSimulasi();
+        }
+
+        function addPaymentMoney(val) {
+            playSoundEffect('click');
+            simPaidAmount += val;
+            renderSimulasi();
+        }
+
+        function resetPaymentMoney() {
+            playSoundEffect('click');
+            simPaidAmount = 0;
+            renderSimulasi();
+        }
+
+        function renderSimulasi() {
+            // Render Etalase Barang
+            const grid = document.getElementById('pasar-items-grid');
+            grid.innerHTML = PASAR_ITEMS.map(item => `
+                <button onclick="addToSimCart('${item.id}')" class="btn-3d p-4 rounded-2xl border-2 ${item.color} flex flex-col items-center text-center shadow-sm hover:shadow-md">
+                    <span class="text-4xl mb-2">${item.icon}</span>
+                    <span class="font-display font-bold text-gray-800 text-base">${item.name}</span>
+                    <span class="mt-1 bg-white px-3 py-0.5 rounded-full text-xs font-extrabold text-teal-800 border border-gray-200">${formatRupiah(item.price)}</span>
+                </button>
+            `).join('');
+
+            const totalHarga = simCart.reduce((sum, item) => sum + item.price, 0);
+            const area = document.getElementById('sim-transaction-area');
+
+            const cartBadges = simCart.length > 0 
+                ? simCart.map(c => `<span class="inline-flex items-center gap-1 bg-sky-100 text-teal-900 px-3 py-1 rounded-full text-xs font-bold">${c.icon} ${c.name} (${formatRupiah(c.price)})</span>`).join(' ')
+                : '<span class="text-sm text-gray-400 italic">Keranjang masih kosong. Klik barang di atas!</span>';
+
+            if (simRole === 'pembeli') {
+                area.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                        <h3 class="font-display font-bold text-xl text-teal-800">🎒 Meja Kasir (Kamu sebagai Pembeli)</h3>
+                        <button onclick="clearSimCart()" class="text-xs font-bold text-rose-600 hover:underline">🗑️ Kosongkan Keranjang</button>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-2xl mb-4">
+                        <div class="text-xs font-extrabold text-gray-500 uppercase mb-2">Barang Belanjaanmu:</div>
+                        <div class="flex flex-wrap gap-2 mb-3">${cartBadges}</div>
+                        <div class="text-lg font-display font-bold text-gray-800 border-t pt-2">
+                            Total Harga Belanja: <span class="text-teal-700 text-2xl">${formatRupiah(totalHarga)}</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="font-bold text-sm text-gray-700 mb-2">Klik lembaran uang di bawah ini untuk membayar:</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                            ${RUPIAH_MONEY.map(m => `
+                                <button onclick="addPaymentMoney(${m.value})" class="rupiah-note btn-3d p-2.5 ${m.bg} font-display font-bold text-sm text-center shadow-sm">
+                                    💵 ${m.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-pastel-yellowLight p-4 rounded-2xl border-2 border-yellow-400 flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-yellow-900 block">Jumlah Uang yang Kamu Bayarkan:</span>
+                            <span class="font-display font-bold text-2xl text-amber-800">${formatRupiah(simPaidAmount)}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="resetPaymentMoney()" class="btn-3d bg-white border-2 border-gray-300 text-gray-700 px-3 py-2 rounded-xl font-bold text-xs">Reset Uang</button>
+                            <button onclick="processPembeliPayment(${totalHarga})" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-5 py-2.5 rounded-xl shadow-[0_4px_0_#22543D]">
+                                💰 Bayar Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sim-feedback-box" class="hidden p-4 rounded-2xl font-bold"></div>
+                `;
+            } else {
+                // Mode Penjual
+                area.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                        <h3 class="font-display font-bold text-xl text-teal-800">🧑‍💼 Meja Kasir (Kamu sebagai Penjual)</h3>
+                        <button onclick="clearSimCart()" class="text-xs font-bold text-rose-600 hover:underline">🗑️ Ganti Pesanan</button>
+                    </div>
+
+                    <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 mb-4 space-y-2">
+                        <p class="font-bold text-teal-900">🐰 Kiko si Pembeli berkata: <em>"Kak Penjual, saya mau membeli barang-barang ini ya!"</em></p>
+                        <div class="flex flex-wrap gap-2">${cartBadges}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-sky-200">
+                            <div class="bg-white p-3 rounded-xl">
+                                <span class="text-xs text-gray-500 font-bold block">Total Harga Belanja Kiko:</span>
+                                <span class="font-display font-bold text-xl text-teal-700">${formatRupiah(totalHarga)}</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl">
+                                <span class="text-xs text-gray-500 font-bold block">Uang yang Diberikan Kiko:</span>
+                                <span class="font-display font-bold text-xl text-pink-600">${formatRupiah(simCustomerPaid)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-pastel-yellowLight p-4 rounded-2xl border-2 border-yellow-400 space-y-3">
+                        <label class="block font-display font-bold text-yellow-950">Berapa uang kembalian yang harus kamu berikan kepada Kiko?</label>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-display font-bold text-lg">Rp</span>
+                            <input type="number" id="input-penjual-kembalian" placeholder="Ketik jumlah kembalian..." class="p-3 rounded-xl border-2 border-yellow-500 font-display font-bold text-lg w-60 bg-white">
+                            <button onclick="processPenjualChange(${totalHarga}, ${simCustomerPaid})" class="btn-3d bg-teal-600 text-white font-display font-bold px-5 py-3 rounded-xl shadow-[0_4px_0_#234E52]">
+                                Berikan Kembalian
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sim-feedback-box" class="hidden mt-4 p-4 rounded-2xl font-bold"></div>
+                `;
+            }
+        }
+
+        function processPembeliPayment(total) {
+            const fb = document.getElementById('sim-feedback-box');
+            fb.classList.remove('hidden');
+
+            if (total === 0) {
+                playSoundEffect('wrong');
+                fb.className = 'p-4 rounded-2xl font-bold bg-amber-100 text-amber-900 border-2 border-amber-400';
+                fb.innerHTML = '🛍️ Pilih minimal 1 barang dulu di etalase atas sebelum membayar ya!';
+                return;
+            }
+
+            if (simPaidAmount < total) {
+                playSoundEffect('wrong');
+                const kurang = total - simPaidAmount;
+                fb.className = 'p-4 rounded-2xl font-bold bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = `❌ Uangmu belum cukup! Total belanja ${formatRupiah(total)}, uangmu baru ${formatRupiah(simPaidAmount)}. Kurang ${formatRupiah(kurang)} lagi.`;
+            } else {
+                const kembalian = simPaidAmount - total;
+                fb.className = 'p-4 rounded-2xl font-bold bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fb.innerHTML = `🎉 Transaksi Berhasil! Kamu membayar ${formatRupiah(simPaidAmount)} untuk belanjaan seharga ${formatRupiah(total)}. Uang kembalianmu adalah <strong>${formatRupiah(kembalian)}</strong>. Terima kasih sudah berbelanja dengan cerdas!`;
+                completeSection('simulasi', 2);
+            }
+        }
+
+        function processPenjualChange(total, paid) {
+            const fb = document.getElementById('sim-feedback-box');
+            fb.classList.remove('hidden');
+
+            if (total === 0) {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-amber-100 text-amber-900';
+                fb.innerHTML = 'Pilih barang belanjaan di etalase terlebih dahulu!';
+                return;
+            }
+
+            const inputVal = parseInt(document.getElementById('input-penjual-kembalian').value, 10);
+            const expectedChange = paid - total;
+
+            if (isNaN(inputVal)) {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-amber-100 text-amber-900';
+                fb.innerHTML = '⚠️ Masukkan angka jumlah kembalian terlebih dahulu (tulis 0 jika uang pas).';
+                return;
+            }
+
+            if (inputVal === expectedChange) {
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fb.innerHTML = `🎉 Tepat Sekali! ${formatRupiah(paid)} - ${formatRupiah(total)} = <strong>${formatRupiah(expectedChange)}</strong>. Kamu kasir yang jujur dan teliti!`;
+                completeSection('simulasi', 2);
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = `❌ Belum tepat! Coba hitung kembali: Uang pembeli (${formatRupiah(paid)}) dikurangi harga belanja (${formatRupiah(total)}).`;
+            }
+        }
+
+        // Logika Simulasi Barter
+        const BARTER_MATCHES = {
+            'pisang-telur': { valid: true, reason: 'Setuju! Budi membutuhkan pisang dan kamu membutuhkan telur. Nilai barang juga sebanding.' },
+            'pensil-buku': { valid: true, reason: 'Setuju! Sari membutuhkan pensil warna untuk menggambar dan kamu membutuhkan buku gambar.' },
+            'beras-ikan': { valid: true, reason: 'Setuju! Nelayan membutuhkan beras sebagai makanan pokok dan kamu membutuhkan ikan.' },
+            'kelereng-tas': { valid: false, reason: 'Tidak Setuju! Nilai 10 butir kelereng tidak sebanding dengan harga tas sekolah baru, dan pemilik toko tidak membutuhkan kelereng.' }
+        };
+
+        function updateBarterPreview() {
+            const myVal = document.getElementById('barter-my-item').value;
+            const frVal = document.getElementById('barter-friend-item').value;
+            const icons = {
+                pisang: '🍌 1 Sisir Pisang',
+                pensil: '✏️ 1 Kotak Pensil Warna',
+                beras: '🌾 1 Kantong Beras',
+                kelereng: '🔮 10 Butir Kelereng',
+                telur: '🥚 6 Butir Telur Ayam',
+                buku: '📘 1 Buku Gambar',
+                ikan: '🐟 2 Ekor Ikan Segar',
+                tas: '🎒 1 Tas Sekolah Baru'
+            };
+            document.getElementById('barter-my-preview').innerHTML = `<div class="text-4xl mb-1">${icons[myVal].split(' ')[0]}</div><div class="font-bold text-sm text-teal-900">${icons[myVal]}</div>`;
+            document.getElementById('barter-friend-preview').innerHTML = `<div class="text-4xl mb-1">${icons[frVal].split(' ')[0]}</div><div class="font-bold text-sm text-pink-900">${icons[frVal]}</div>`;
+            document.getElementById('barter-feedback').classList.add('hidden');
+        }
+
+        function evaluateBarter(userAgreed) {
+            const myVal = document.getElementById('barter-my-item').value;
+            const frVal = document.getElementById('barter-friend-item').value;
+            const key = `${myVal}-${frVal}`;
+            const rule = BARTER_MATCHES[key] || {
+                valid: false,
+                reason: 'Tidak Setuju! Teman pemilik barang tersebut belum tentu membutuhkan barang yang kamu tawarkan.'
+            };
+
+            const fb = document.getElementById('barter-feedback');
+            fb.classList.remove('hidden');
+
+            if (userAgreed === rule.valid) {
+                playSoundEffect('correct');
+                fb.className = 'mt-4 p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-900 font-semibold';
+                fb.innerHTML = `✅ Analisis Kamu Tepat! ${rule.reason}`;
+                completeSection('simulasi', 2);
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-900 font-semibold';
+                fb.innerHTML = `❌ Kurang Tepat! ${rule.reason}`;
+            }
+        }
+
+        /* =====================================================================
+           6. LOGIKA MENU PRAKTIKUM
+        ===================================================================== */
+        const PRAKTIKUM_STEPS = [
+            { step: 1, text: 'Cuci bersih botol plastik bekas lalu lap hingga kering.' },
+            { step: 2, text: 'Minta bantuan guru membuat lubang uang pada botol dengan hati-hati.' },
+            { step: 3, text: 'Lapisi seluruh badan botol menggunakan kertas warna-warni.' },
+            { step: 4, text: 'Hias celengan dengan gambar mata, telinga, dan tulisan impian.' },
+            { step: 5, text: 'Celengan impian siap digunakan untuk menabung setiap hari.' }
+        ];
+
+        let praktikumSelectedSteps = [];
+
+        function initPraktikum() {
+            resetPraktikumOrder();
+        }
+
+        function resetPraktikumOrder() {
+            praktikumSelectedSteps = [];
+            const shuffled = [...PRAKTIKUM_STEPS].sort(() => Math.random() - 0.5);
+            const pool = document.getElementById('praktikum-order-pool');
+            pool.innerHTML = shuffled.map(item => `
+                <button id="p-step-btn-${item.step}" onclick="pickPraktikumStep(${item.step})" class="btn-3d bg-white hover:bg-amber-100 border-2 border-amber-400 text-gray-800 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-left shadow-sm">
+                    ${item.text}
+                </button>
+            `).join('');
+            renderSelectedPraktikumSteps();
+            document.getElementById('praktikum-order-feedback').classList.add('hidden');
+        }
+
+        function pickPraktikumStep(stepNum) {
+            playSoundEffect('click');
+            if (!praktikumSelectedSteps.includes(stepNum)) {
+                praktikumSelectedSteps.push(stepNum);
+                const btn = document.getElementById(`p-step-btn-${stepNum}`);
+                if (btn) btn.disabled = true;
+                renderSelectedPraktikumSteps();
+            }
+        }
+
+        function renderSelectedPraktikumSteps() {
+            const list = document.getElementById('praktikum-order-selected');
+            if (praktikumSelectedSteps.length === 0) {
+                list.innerHTML = '<li class="text-gray-400 italic list-none text-sm">Belum ada langkah dipilih...</li>';
+                return;
+            }
+            list.innerHTML = praktikumSelectedSteps.map(num => {
+                const obj = PRAKTIKUM_STEPS.find(s => s.step === num);
+                return `<li class="text-sm">${obj.text}</li>`;
+            }).join('');
+        }
+
+        function checkPraktikumOrder() {
+            const fb = document.getElementById('praktikum-order-feedback');
+            fb.classList.remove('hidden');
+
+            if (praktikumSelectedSteps.length < 5) {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-amber-100 text-amber-900 border-2 border-amber-400';
+                fb.innerHTML = '⚠️ Pilih semua 5 langkah terlebih dahulu sebelum memeriksa urutan ya!';
+                return;
+            }
+
+            const isCorrect = praktikumSelectedSteps.every((val, idx) => val === idx + 1);
+            if (isCorrect) {
+                playSoundEffect('correct');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fb.innerHTML = '🎉 Luar Biasa! Urutan pembuatan celengan impianmu sudah 100% benar!';
+                addStars(2, 'Berhasil mengurutkan langkah praktikum!');
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 p-4 rounded-2xl font-bold bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = '❌ Urutannya masih ada yang tertukar. Ingat: mulai dari membersihkan botol, membuat lubang, menghias, hingga siap dipakai. Klik "Ulangi Susunan" untuk mencoba lagi!';
+            }
+        }
+
+        function toggleHintTabungan() {
+            playSoundEffect('click');
+            document.getElementById('hint-tabungan-box').classList.toggle('hidden');
+        }
+
+        function checkTabunganChallenge() {
+            const val = parseInt(document.getElementById('input-tabungan-7hari').value, 10);
+            const fb = document.getElementById('feedback-tabungan-box');
+            fb.classList.remove('hidden');
+
+            if (val === 14000) {
+                playSoundEffect('correct');
+                fb.className = 'p-4 rounded-2xl font-semibold bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                fb.innerHTML = `
+                    <div class="font-bold text-base mb-1">🎉 Jawabanmu Benar! Rp14.000,00!</div>
+                    <p class="text-sm"><strong>Pembahasan:</strong> 7 hari × Rp2.000 = Rp14.000 (atau Rp2.000 + Rp2.000 + Rp2.000 + Rp2.000 + Rp2.000 + Rp2.000 + Rp2.000 = Rp14.000). Rajin menabung membuat uangmu terkumpul banyak!</p>
+                `;
+                addStars(2, 'Berhasil memecahkan tantangan tabungan 7 hari!');
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'p-4 rounded-2xl font-semibold bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = '❌ Belum tepat! Coba hitung 7 × 2.000 (tulis angka tanpa titik, contoh: 14000).';
+            }
+        }
+
+        /* =====================================================================
+           7. LOGIKA MENU GAME (3 PERMAINAN EDUKATIF)
+        ===================================================================== */
+        let activeGame = 1;
+        let gameIndex = 0;
+        let gameScore = 0;
+
+        // Data Game 1: Pasangkan Harganya (5 Soal)
+        const GAME1_QUESTIONS = [
+            {
+                visual: `<div class="mx-auto w-48 py-4 rounded-2xl bg-emerald-100 border-4 border-emerald-500 text-center shadow"><div class="text-xs font-bold text-emerald-800">BANK INDONESIA</div><div class="font-display font-extrabold text-2xl text-emerald-950 my-1">20000</div><div class="text-xs font-bold text-emerald-800">DUA PULUH RIBU RUPIAH</div></div>`,
+                options: ['Rp2.000,00', 'Rp20.000,00', 'Rp50.000,00'],
+                correct: 1
+            },
+            {
+                visual: `<div class="mx-auto w-48 py-4 rounded-2xl bg-amber-100 border-4 border-amber-500 text-center shadow"><div class="text-xs font-bold text-amber-800">BANK INDONESIA</div><div class="font-display font-extrabold text-2xl text-amber-950 my-1">5000</div><div class="text-xs font-bold text-amber-800">LIMA RIBU RUPIAH</div></div>`,
+                options: ['Rp5.000,00', 'Rp1.000,00', 'Rp50.000,00'],
+                correct: 0
+            },
+            {
+                visual: `<div class="mx-auto w-28 h-28 rounded-full bg-gray-200 border-4 border-gray-500 flex flex-col items-center justify-center shadow"><div class="text-[10px] font-bold">RUPIAH</div><div class="font-display font-extrabold text-2xl text-gray-800">1000</div></div>`,
+                options: ['Rp100,00', 'Rp10.000,00', 'Rp1.000,00'],
+                correct: 2
+            },
+            {
+                visual: `<div class="mx-auto w-48 py-4 rounded-2xl bg-purple-100 border-4 border-purple-500 text-center shadow"><div class="text-xs font-bold text-purple-800">BANK INDONESIA</div><div class="font-display font-extrabold text-2xl text-purple-950 my-1">10000</div><div class="text-xs font-bold text-purple-800">SEPULUH RIBU RUPIAH</div></div>`,
+                options: ['Rp10.000,00', 'Rp1.000,00', 'Rp100.000,00'],
+                correct: 0
+            },
+            {
+                visual: `<div class="mx-auto w-48 py-4 rounded-2xl bg-rose-100 border-4 border-rose-500 text-center shadow"><div class="text-xs font-bold text-rose-800">BANK INDONESIA</div><div class="font-display font-extrabold text-2xl text-rose-950 my-1">100000</div><div class="text-xs font-bold text-rose-800">SERATUS RIBU RUPIAH</div></div>`,
+                options: ['Rp10.000,00', 'Rp50.000,00', 'Rp100.000,00'],
+                correct: 2
+            }
+        ];
+
+        // Data Game 2: Berburu Koin (5 Pertanyaan Bacaan & Infografik)
+        const GAME2_QUESTIONS = [
+            {
+                q: 'Kegiatan tukar-menukar barang dengan barang tanpa menggunakan uang disebut...',
+                options: ['Barter', 'Kredit', 'Transfer'],
+                correct: 0
+            },
+            {
+                q: 'Dalam infografik keaslian uang rupiah 3D, huruf D yang ketiga adalah...',
+                options: ['Dilipat', 'Diterawang', 'Disimpan'],
+                correct: 1
+            },
+            {
+                q: 'Lembaga resmi yang berhak mencetak dan mengedarkan uang rupiah di Indonesia adalah...',
+                options: ['Kantor Pos', 'Bank Indonesia', 'Koperasi Sekolah'],
+                correct: 1
+            },
+            {
+                q: 'Mengapa barter sering menyulitkan masyarakat zaman dahulu?',
+                options: ['Karena barangnya terlalu bagus', 'Karena sulit menemukan orang yang saling membutuhkan barang yang ditukar', 'Karena uang koin terlalu berat'],
+                correct: 1
+            },
+            {
+                q: 'Jika Edo menabung Rp1.000 setiap hari selama 5 hari, berapa jumlah koin tabungan Edo?',
+                options: ['Rp5.000,00', 'Rp1.500,00', 'Rp50.000,00'],
+                correct: 0
+            }
+        ];
+
+        // Data Game 3: Susun Kata & Langkah (4 Tantangan Susun)
+        const GAME3_QUESTIONS = [
+            {
+                instruction: 'Susun kata-kata berikut menjadi kalimat ajakan menabung yang benar:',
+                words: ['rajin', 'Ayo', 'pangkal', 'menabung', 'kaya!'],
+                answer: 'Ayo rajin menabung pangkal kaya!'
+            },
+            {
+                instruction: 'Susun kata-kata berikut menjadi kalimat tentang fungsi uang:',
+                words: ['alat', 'Uang', 'pembayaran', 'adalah', 'sah.', 'yang'],
+                answer: 'Uang adalah alat pembayaran yang sah.'
+            },
+            {
+                instruction: 'Susun langkah awal membuat celengan dari botol bekas:',
+                words: ['botol', 'Cuci', 'plastik', 'bersih', 'bekas.'],
+                answer: 'Cuci bersih botol plastik bekas.'
+            },
+            {
+                instruction: 'Susun kalimat sikap hemat berikut:',
+                words: ['saku', 'Sisihkan', 'untuk', 'uang', 'ditabung.'],
+                answer: 'Sisihkan uang saku untuk ditabung.'
+            }
+        ];
+
+        let game3CurrentWords = [];
+
+        function startGame(gameNum) {
+            playSoundEffect('click');
+            activeGame = gameNum;
+            gameIndex = 0;
+            gameScore = 0;
+            game3CurrentWords = [];
+
+            // Update tombol tab game
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-select-game${i}`);
+                if (i === gameNum) {
+                    btn.className = 'btn-3d bg-pastel-sky text-teal-950 border-3 border-teal-500 p-4 rounded-2xl font-display font-bold text-left shadow-[0_4px_0_#2B9393]';
+                } else {
+                    btn.className = 'btn-3d bg-white text-gray-700 border-3 border-gray-200 p-4 rounded-2xl font-display font-bold text-left shadow-[0_4px_0_#CBD5E0]';
+                }
+            }
+            renderActiveGame();
+        }
+
+        function renderActiveGame() {
+            const board = document.getElementById('game-board-container');
+
+            if (activeGame === 1) {
+                if (gameIndex >= GAME1_QUESTIONS.length) {
+                    renderGameFinished('Pasangkan Harganya', gameScore, GAME1_QUESTIONS.length);
+                    return;
+                }
+                const item = GAME1_QUESTIONS[gameIndex];
+                board.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-teal-100 text-teal-900 font-extrabold px-3 py-1 rounded-full text-xs">Soal ${gameIndex + 1} dari ${GAME1_QUESTIONS.length}</span>
+                        <span class="font-display font-bold text-amber-600 text-lg">Skor: ${gameScore} ⭐</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-center text-gray-800 mb-4">Pasangkan gambar uang berikut dengan penulisan nilai nominal yang benar!</h3>
+                    <div class="my-6 animate-pop">${item.visual}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+                        ${item.options.map((opt, idx) => `
+                            <button onclick="answerGame12(${idx}, ${item.correct})" class="btn-3d bg-pastel-yellowLight hover:bg-pastel-yellow border-3 border-yellow-400 p-4 rounded-2xl font-display font-bold text-xl text-gray-800 shadow-[0_4px_0_#D69E2E]">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="game-inline-feedback" class="hidden mt-5 text-center font-bold p-3 rounded-2xl"></div>
+                `;
+            } else if (activeGame === 2) {
+                if (gameIndex >= GAME2_QUESTIONS.length) {
+                    renderGameFinished('Berburu Koin', gameScore, GAME2_QUESTIONS.length);
+                    return;
+                }
+                const item = GAME2_QUESTIONS[gameIndex];
+                board.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-amber-100 text-amber-900 font-extrabold px-3 py-1 rounded-full text-xs">Koin ke-${gameIndex + 1} dari ${GAME2_QUESTIONS.length}</span>
+                        <span class="font-display font-bold text-amber-600 text-lg">Koin Terkumpul: ${gameScore} 🪙</span>
+                    </div>
+                    <div class="text-center text-5xl mb-3 animate-bounce-slow">🪙</div>
+                    <h3 class="font-display font-bold text-xl text-center text-gray-800 mb-6 max-w-2xl mx-auto">${item.q}</h3>
+                    <div class="space-y-3 max-w-xl mx-auto">
+                        ${item.options.map((opt, idx) => `
+                            <button onclick="answerGame12(${idx}, ${item.correct})" class="btn-3d w-full text-left bg-sky-50 hover:bg-pastel-sky border-2 border-teal-400 p-4 rounded-2xl font-bold text-base text-gray-800 shadow-[0_3px_0_#2B9393]">
+                                ${String.fromCharCode(65 + idx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="game-inline-feedback" class="hidden mt-5 text-center font-bold p-3 rounded-2xl"></div>
+                `;
+            } else if (activeGame === 3) {
+                if (gameIndex >= GAME3_QUESTIONS.length) {
+                    renderGameFinished('Susun Kata & Langkah', gameScore, GAME3_QUESTIONS.length);
+                    return;
+                }
+                const item = GAME3_QUESTIONS[gameIndex];
+                if (game3CurrentWords.length === 0) {
+                    // Acak kata
+                    game3CurrentWords = [...item.words].sort(() => Math.random() - 0.5);
+                }
+                board.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-pink-100 text-pink-900 font-extrabold px-3 py-1 rounded-full text-xs">Tantangan ${gameIndex + 1} dari ${GAME3_QUESTIONS.length}</span>
+                        <span class="font-display font-bold text-amber-600 text-lg">Skor: ${gameScore} ⭐</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-center text-gray-800 mb-4">${item.instruction}</h3>
+                    
+                    <!-- Area Kalimat Susunan -->
+                    <div id="g3-sentence-box" class="min-h-[64px] bg-pastel-yellowLight border-3 border-dashed border-yellow-500 rounded-2xl p-4 mb-4 flex flex-wrap justify-center items-center gap-2">
+                        <span class="text-sm text-gray-400 italic">Klik kata-kata di bawah secara berurutan...</span>
+                    </div>
+
+                    <!-- Pilihan Kata Acak -->
+                    <div id="g3-word-pool" class="flex flex-wrap justify-center gap-2 mb-6">
+                        ${game3CurrentWords.map((w, idx) => `
+                            <button id="g3-word-${idx}" onclick="pickGame3Word(${idx}, '${w.replace(/'/g, "\\'")}')" class="btn-3d bg-white hover:bg-pink-50 border-2 border-pink-400 px-4 py-2.5 rounded-2xl font-display font-bold text-lg text-gray-800 shadow-[0_3px_0_#D53F8C]">
+                                ${w}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex justify-center gap-3">
+                        <button onclick="resetGame3Current()" class="btn-3d bg-gray-200 text-gray-800 font-bold px-4 py-2.5 rounded-2xl">🔄 Ulangi Kata</button>
+                        <button onclick="checkGame3Answer()" class="btn-3d bg-emerald-500 text-white font-display font-bold px-6 py-2.5 rounded-2xl shadow-[0_4px_0_#22543D]">✅ Periksa Susunan</button>
+                    </div>
+                    <div id="game-inline-feedback" class="hidden mt-4 text-center font-bold p-3 rounded-2xl"></div>
+                `;
+                selectedG3List = [];
+            }
+        }
+
+        function answerGame12(selected, correct) {
+            const fb = document.getElementById('game-inline-feedback');
+            fb.classList.remove('hidden');
+            // Nonaktifkan tombol sementara
+            document.querySelectorAll('#game-board-container button').forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                playSoundEffect('correct');
+                gameScore++;
+                fb.className = 'mt-5 text-center font-bold p-3 rounded-2xl bg-emerald-100 text-emerald-900 border-2 border-emerald-400 animate-pop';
+                fb.innerHTML = '⭐ Hebat! Jawabanmu Benar! +1 Bintang!';
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-5 text-center font-bold p-3 rounded-2xl bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = '😊 Kurang tepat, tetap semangat untuk soal berikutnya ya!';
+            }
+
+            setTimeout(() => {
+                gameIndex++;
+                renderActiveGame();
+            }, 1300);
+        }
+
+        let selectedG3List = [];
+        function pickGame3Word(idx, word) {
+            playSoundEffect('click');
+            const btn = document.getElementById(`g3-word-${idx}`);
+            if (btn) btn.disabled = true;
+            selectedG3List.push(word);
+            const box = document.getElementById('g3-sentence-box');
+            box.innerHTML = selectedG3List.map(w => `<span class="bg-teal-500 text-white font-display font-bold px-3 py-1.5 rounded-xl text-lg shadow-sm">${w}</span>`).join(' ');
+        }
+
+        function resetGame3Current() {
+            playSoundEffect('click');
+            renderActiveGame();
+        }
+
+        function checkGame3Answer() {
+            const item = GAME3_QUESTIONS[gameIndex];
+            const userSentence = selectedG3List.join(' ');
+            const fb = document.getElementById('game-inline-feedback');
+            fb.classList.remove('hidden');
+
+            if (userSentence === item.answer) {
+                playSoundEffect('correct');
+                gameScore++;
+                fb.className = 'mt-4 text-center font-bold p-3 rounded-2xl bg-emerald-100 text-emerald-900 border-2 border-emerald-400 animate-pop';
+                fb.innerHTML = '🎉 Susunan Kalimatmu Tepat Sekali! +1 Bintang!';
+                setTimeout(() => {
+                    gameIndex++;
+                    game3CurrentWords = [];
+                    renderActiveGame();
+                }, 1300);
+            } else {
+                playSoundEffect('wrong');
+                fb.className = 'mt-4 text-center font-bold p-3 rounded-2xl bg-rose-100 text-rose-900 border-2 border-rose-400';
+                fb.innerHTML = '❌ Susunannya belum tepat. Klik "Ulangi Kata" dan perhatikan huruf kapital di awal kalimat serta tanda baca di akhir!';
+            }
+        }
+
+        function renderGameFinished(gameName, score, total) {
+            const board = document.getElementById('game-board-container');
+            if (score > 0) {
+                addStars(score, `Menyelesaikan Game ${gameName}!`);
+            }
+            if (!appState.completedMenus.game) {
+                appState.completedMenus.game = true;
+                saveState();
+            }
+
+            board.innerHTML = `
+                <div class="text-center py-6 space-y-4 animate-pop">
+                    <div class="text-6xl">🏆</div>
+                    <h3 class="font-display font-bold text-3xl text-teal-800">Permainan Selesai!</h3>
+                    <p class="text-gray-700 font-bold text-lg">Kamu menyelesaikan <strong>${gameName}</strong> dengan skor:</p>
+                    <div class="inline-block bg-pastel-yellow px-8 py-4 rounded-3xl border-4 border-yellow-500 font-display font-extrabold text-4xl text-yellow-950 shadow">
+                        ${score} / ${total} ⭐
+                    </div>
+                    <p class="text-sm text-gray-600 font-semibold max-w-md mx-auto">
+                        ${score === total ? 'Luar biasa! Kamu menjawab semua tantangan dengan sempurna!' : 'Bagus sekali! Kamu bisa bermain kembali untuk meraih skor sempurna.'}
+                    </p>
+                    <div class="pt-3 flex flex-wrap justify-center gap-3">
+                        <button onclick="startGame(${activeGame})" class="btn-3d bg-pink-500 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#97266D]">
+                            🔄 Bermain Kembali
+                        </button>
+                        <button onclick="startGame(${activeGame < 3 ? activeGame + 1 : 1})" class="btn-3d bg-teal-500 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#234E52]">
+                            🎮 Lanjut Game Berikutnya
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           8. LOGIKA MENU LKPD INTERAKTIF
+        ===================================================================== */
+        function saveLKPDData() {
+            appState.lkpdData = {
+                nama: document.getElementById('lkpd-nama').value,
+                kelas: document.getElementById('lkpd-kelas').value,
+                absen: document.getElementById('lkpd-absen').value,
+                q1a: document.getElementById('lkpd-q1a').value,
+                q1b: document.getElementById('lkpd-q1b').value,
+                q2: document.getElementById('lkpd-q2').value,
+                q3: document.getElementById('lkpd-q3').value,
+                q4a: document.getElementById('lkpd-q4a').value,
+                q4b: document.getElementById('lkpd-q4b').value,
+                q4c: document.getElementById('lkpd-q4c').value,
+                q4d: document.getElementById('lkpd-q4d').value,
+                q5: document.getElementById('lkpd-q5').value
+            };
+            saveState();
+        }
+
+        function loadLKPDInputs() {
+            const d = appState.lkpdData || {};
+            if (d.nama) document.getElementById('lkpd-nama').value = d.nama;
+            if (d.kelas) document.getElementById('lkpd-kelas').value = d.kelas;
+            if (d.absen) document.getElementById('lkpd-absen').value = d.absen;
+            if (d.q1a) document.getElementById('lkpd-q1a').value = d.q1a;
+            if (d.q1b) document.getElementById('lkpd-q1b').value = d.q1b;
+            if (d.q2) document.getElementById('lkpd-q2').value = d.q2;
+            if (d.q3) document.getElementById('lkpd-q3').value = d.q3;
+            if (d.q4a) document.getElementById('lkpd-q4a').value = d.q4a;
+            if (d.q4b) document.getElementById('lkpd-q4b').value = d.q4b;
+            if (d.q4c) document.getElementById('lkpd-q4c').value = d.q4c;
+            if (d.q4d) document.getElementById('lkpd-q4d').value = d.q4d;
+            if (d.q5) document.getElementById('lkpd-q5').value = d.q5;
+        }
+
+        function checkLKPDObjective() {
+            saveLKPDData();
+            const d = appState.lkpdData;
+            let correctCount = 0;
+
+            if (d.q1a === 'barter') correctCount++;
+            if (d.q1b === 'jelas') correctCount++;
+            if (d.q2 === 'diraba') correctCount++;
+            // Urutan langkah: B=1, D=2, A=3, C=4
+            if (d.q4b === '1' && d.q4d === '2' && d.q4a === '3' && d.q4c === '4') correctCount++;
+
+            const box = document.getElementById('lkpd-result-box');
+            box.classList.remove('hidden');
+
+            if (correctCount === 4) {
+                box.className = 'no-print p-4 rounded-2xl font-bold bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+                box.innerHTML = '🎉 Hebat! Semua jawaban objektif pada LKPD kamu benar! Pastikan isian pada Kegiatan 3 dan Kegiatan 5 sudah kamu lengkapi dengan rapi sebelum dicetak atau ditunjukkan kepada guru.';
+                completeSection('lkpd', 3);
+            } else {
+                playSoundEffect('wrong');
+                box.className = 'no-print p-4 rounded-2xl font-bold bg-amber-100 text-amber-900 border-2 border-amber-400';
+                box.innerHTML = `📝 Kamu menjawab benar ${correctCount} dari 4 bagian objektif. Yuk periksa kembali pilihanmu pada Kegiatan 1, 2, dan 4! (Petunjuk urutan Kegiatan 4: B - D - A - C).`;
+            }
+        }
+
+        /* =====================================================================
+           9. LOGIKA MENU EVALUASI (10 SOAL PILIHAN GANDA, 1 SOAL/HALAMAN)
+        ===================================================================== */
+        const EVALUASI_QUESTIONS = [
+            {
+                q: 'Bacalah penggalan teks berikut!\n"Pada zaman dahulu, sebelum uang ditemukan, warga desa menukarkan hasil panen jagung dengan ikan milik nelayan."\nKegiatan tukar-menukar barang seperti pada teks tersebut dinamakan...',
+                options: ['Menabung', 'Barter', 'Sedekah', 'Investasi'],
+                correct: 1,
+                explanation: 'Barter adalah kegiatan tukar-menukar barang dengan barang secara langsung tanpa menggunakan alat pembayaran berupa uang.'
+            },
+            {
+                q: 'Perhatikan infografik ciri keaslian uang rupiah berikut: Dilihat, Diraba, dan Diterawang (3D). Jika kita mengarahkan uang kertas ke arah cahaya matahari atau lampu untuk melihat gambar pahlawan tersembunyi, cara tersebut dinamakan...',
+                options: ['Dilihat', 'Diraba', 'Diterawang', 'Dilipat'],
+                correct: 2,
+                explanation: 'Diterawang adalah cara memeriksa tanda air (watermark) gambar pahlawan pada uang kertas dengan mengarahkannya ke sumber cahaya.'
+            },
+            {
+                q: 'Salah satu kelemahan kegiatan barter yang menyebabkan manusia menciptakan uang adalah...',
+                options: ['Barang hasil panen terlalu murah', 'Sulit menemukan orang yang saling membutuhkan barang yang ditukar', 'Semua barang memiliki berat yang sama', 'Barter hanya boleh dilakukan pada malam hari'],
+                correct: 1,
+                explanation: 'Barter sulit dilakukan karena harus ada kesesuaian kebutuhan ganda (kedua pihak sama-sama membutuhkan barang lawannya) dan sulit menentukan nilai tukar yang adil.'
+            },
+            {
+                q: 'Berikut ini yang termasuk manfaat membiasakan diri menabung sejak kecil adalah...',
+                options: ['Menjadi anak yang suka pamer', 'Melatih hidup hemat dan menyiapkan dana untuk kebutuhan mendesak', 'Membuat uang saku cepat habis', 'Tidak perlu belajar di sekolah'],
+                correct: 1,
+                explanation: 'Menabung melatih sikap hidup hemat, disiplin, mandiri, dan menyediakan simpanan dana untuk kebutuhan masa depan.'
+            },
+            {
+                q: 'Saat praktik membuat celengan dari botol plastik bekas, hal utama yang harus diperhatikan demi keselamatan siswa ketika melubangi botol adalah...',
+                options: ['Menggunakan pisau cutter sendirian dengan cepat', 'Meminta bantuan guru atau orang tua saat menggunakan alat pemotong tajam', 'Membakar botol plastik di dalam kelas', 'Memotong botol tanpa melihat'],
+                correct: 1,
+                explanation: 'Gunting dan pisau cutter adalah benda tajam yang berbahaya bagi anak-anak, sehingga harus didampingi atau dibantu oleh guru maupun orang tua.'
+            },
+            {
+                q: 'Ibu membeli satu buah buku tulis seharga tujuh ribu lima ratus rupiah. Penulisan nilai uang tersebut yang sesuai dengan ejaan Bahasa Indonesia yang benar adalah...',
+                options: ['Rp. 7.500,-', 'Rp7.500,00', 'Rp 7500', '7.500 Rp'],
+                correct: 1,
+                explanation: 'Penulisan nilai uang rupiah yang baku diawali simbol Rp tanpa titik dan tanpa spasi sebelum angka, menggunakan titik pemisah ribuan, dan diakhiri ,00 (Rp7.500,00).'
+            },
+            {
+                q: 'Urutan langkah yang tepat saat pelajar ingin membuka rekening tabungan di bank adalah...',
+                options: [
+                    'Menerima buku tabungan -> Datang ke bank -> Menyetor uang',
+                    'Datang ke bank bersama orang tua -> Mengisi formulir -> Menyetor uang awal -> Menerima buku tabungan',
+                    'Mengisi formulir di rumah -> Langsung mengambil uang di ATM',
+                    'Menyetor uang ke satpam -> Pulang ke rumah'
+                ],
+                correct: 1,
+                explanation: 'Prosedur menabung di bank dimulai dengan datang didampingi orang tua, mengisi formulir pembukaan rekening, menyetorkan uang ke teller, lalu menerima buku tabungan.'
+            },
+            {
+                q: 'Siti membeli pensil seharga Rp3.000,00 dan penghapus seharga Rp2.000,00. Jika Siti membayar dengan selembar uang Rp10.000,00, berapa uang kembalian yang diterima Siti?',
+                options: ['Rp3.000,00', 'Rp4.000,00', 'Rp5.000,00', 'Rp7.000,00'],
+                correct: 2,
+                explanation: 'Total belanja Siti = Rp3.000 + Rp2.000 = Rp5.000. Uang kembalian = Rp10.000 - Rp5.000 = Rp5.000,00.'
+            },
+            {
+                q: 'Teks yang berisi langkah-langkah atau tahapan berurutan untuk membuat sesuatu (seperti cara membuat celengan) disebut...',
+                options: ['Teks prosedur', 'Teks pantun', 'Teks berita', 'Teks dongeng'],
+                correct: 0,
+                explanation: 'Teks prosedur adalah teks yang menjelaskan langkah-langkah melakukan atau membuat sesuatu secara berurutan dan jelas.'
+            },
+            {
+                q: 'Perhatikan kutipan cerita pengalaman berikut!\n"Setiap hari aku menyisihkan Rp2.000,00 dari uang jajanku. Setelah terkumpul, uang itu kugunakan untuk membeli tas sekolah baru."\nSikap tokoh "aku" dalam cerita tersebut patut dicontoh karena...',
+                options: ['Boros dan suka jajan', 'Hemat, sabar, dan mandiri', 'Suka meminta uang kepada teman', 'Malas pergi ke sekolah'],
+                correct: 1,
+                explanation: 'Menyisihkan uang jajan secara rutin menunjukkan sikap hemat, sabar menabung, dan mandiri dalam memenuhi kebutuhan.'
+            }
+        ];
+
+        let evalCurrentIdx = 0;
+        let evalUserAnswers = new Array(EVALUASI_QUESTIONS.length).fill(null);
+        let evalSubmitted = false;
+
+        function renderEvaluasi() {
+            const container = document.getElementById('evaluasi-container');
+
+            if (evalSubmitted) {
+                renderEvaluasiResult();
+                return;
+            }
+
+            const qObj = EVALUASI_QUESTIONS[evalCurrentIdx];
+            const selectedOpt = evalUserAnswers[evalCurrentIdx];
+
+            container.innerHTML = `
+                <!-- Navigasi Nomor Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-orange-100">
+                    <span class="font-display font-bold text-orange-800 text-lg">Soal Nomor ${evalCurrentIdx + 1} dari ${EVALUASI_QUESTIONS.length}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${EVALUASI_QUESTIONS.map((_, idx) => `
+                            <button onclick="jumpEvaluasi(${idx})" class="w-8 h-8 rounded-xl font-display font-bold text-xs border-2 ${idx === evalCurrentIdx ? 'bg-orange-500 text-white border-orange-600' : (evalUserAnswers[idx] !== null ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-gray-100 text-gray-600 border-gray-300')}">
+                                ${idx + 1}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Teks Soal -->
+                <div class="bg-orange-50/70 p-5 rounded-2xl border-2 border-orange-200 mb-6">
+                    <p class="font-bold text-gray-800 text-base sm:text-lg whitespace-pre-line leading-relaxed">${qObj.q}</p>
+                </div>
+
+                <!-- Pilihan Jawaban A, B, C, D -->
+                <div class="space-y-3 mb-8">
+                    ${qObj.options.map((opt, oIdx) => {
+                        const isSelected = selectedOpt === oIdx;
+                        return `
+                            <button onclick="selectEvaluasiAnswer(${oIdx})" class="btn-3d w-full text-left p-4 rounded-2xl border-3 font-bold text-base flex items-center gap-3 transition-all ${isSelected ? 'bg-pastel-sky text-teal-950 border-teal-500 shadow-[0_4px_0_#2B9393]' : 'bg-white hover:bg-orange-50 text-gray-800 border-gray-200 shadow-[0_3px_0_#E2E8F0]'}">
+                                <span class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-bold text-base flex-shrink-0 ${isSelected ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-700'}">
+                                    ${String.fromCharCode(65 + oIdx)}
+                                </span>
+                                <span>${opt}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                <!-- Tombol Sebelumnya / Selanjutnya / Selesai -->
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="prevEvaluasi()" ${evalCurrentIdx === 0 ? 'disabled' : ''} class="btn-3d bg-gray-100 text-gray-800 font-bold px-5 py-3 rounded-2xl shadow-[0_4px_0_#CBD5E0]">
+                        ⬅️ Sebelumnya
+                    </button>
+
+                    ${evalCurrentIdx < EVALUASI_QUESTIONS.length - 1 ? `
+                        <button onclick="nextEvaluasi()" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#9C4221]">
+                            Soal Selanjutnya ➡️
+                        </button>
+                    ` : `
+                        <button onclick="submitEvaluasi()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-7 py-3 rounded-2xl shadow-[0_4px_0_#22543D]">
+                            🏁 Selesai & Lihat Nilai
+                        </button>
+                    `}
+                </div>
+            `;
+        }
+
+        function selectEvaluasiAnswer(optIdx) {
+            playSoundEffect('click');
+            evalUserAnswers[evalCurrentIdx] = optIdx;
+            renderEvaluasi();
+        }
+
+        function jumpEvaluasi(idx) {
+            playSoundEffect('click');
+            evalCurrentIdx = idx;
+            renderEvaluasi();
+        }
+
+        function prevEvaluasi() {
+            if (evalCurrentIdx > 0) {
+                playSoundEffect('click');
+                evalCurrentIdx--;
+                renderEvaluasi();
+            }
+        }
+
+        function nextEvaluasi() {
+            if (evalCurrentIdx < EVALUASI_QUESTIONS.length - 1) {
+                playSoundEffect('click');
+                evalCurrentIdx++;
+                renderEvaluasi();
+            }
+        }
+
+        function submitEvaluasi() {
+            const unanswered = evalUserAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                playSoundEffect('wrong');
+                showToast('Belum Lengkap! ⚠️', `Masih ada ${unanswered} soal yang belum kamu jawab. Periksa nomor soal di atas ya!`);
+                return;
+            }
+            evalSubmitted = true;
+            renderEvaluasiResult();
+        }
+
+        function renderEvaluasiResult() {
+            let correctCount = 0;
+            EVALUASI_QUESTIONS.forEach((q, idx) => {
+                if (evalUserAnswers[idx] === q.correct) correctCount++;
+            });
+
+            const finalScore = correctCount * 10;
+            appState.evaluasiScore = finalScore;
+            completeSection('evaluasi', Math.max(1, Math.floor(finalScore / 20)));
+
+            let predicate = '';
+            let motivation = '';
+            let badgeColor = '';
+            let starsEmoji = '';
+
+            if (finalScore >= 90) {
+                predicate = 'Hebat Sekali!';
+                motivation = 'Luar biasa! Kamu benar-benar menguasai materi Bertukar dan Membayar dengan sangat baik. Pertahankan prestasimu ya!';
+                badgeColor = 'bg-emerald-100 border-emerald-500 text-emerald-900';
+                starsEmoji = '⭐⭐⭐⭐⭐';
+            } else if (finalScore >= 80) {
+                predicate = 'Sangat Baik!';
+                motivation = 'Bagus sekali! Pemahamanmu sudah sangat baik. Baca pembahasan di bawah agar makin sempurna!';
+                badgeColor = 'bg-sky-100 border-sky-500 text-teal-900';
+                starsEmoji = '⭐⭐⭐⭐';
+            } else if (finalScore >= 70) {
+                predicate = 'Baik!';
+                motivation = 'Sudah baik! Terus berlatih membaca dan menabung agar nilaimu semakin tinggi lagi.';
+                badgeColor = 'bg-yellow-100 border-yellow-500 text-yellow-900';
+                starsEmoji = '⭐⭐⭐';
+            } else {
+                predicate = 'Ayo Belajar Lagi!';
+                motivation = 'Jangan menyerah ya! Yuk baca kembali pos Materi dan mainkan Game di Kota Uang, lalu coba ulangi evaluasinya!';
+                badgeColor = 'bg-rose-100 border-rose-500 text-rose-900';
+                starsEmoji = '⭐⭐';
+            }
+
+            speakText(`Selamat! Nilai evaluasi kamu adalah ${finalScore}. Predikat: ${predicate}. ${motivation}`);
+
+            const container = document.getElementById('evaluasi-container');
+            container.innerHTML = `
+                <div class="text-center space-y-4 pb-8 border-b-4 border-dashed border-gray-200 animate-pop">
+                    <div class="text-4xl animate-bounce-slow">${starsEmoji}</div>
+                    <h3 class="font-display font-bold text-3xl text-gray-800">Hasil Evaluasi Akhir</h3>
+                    
+                    <div class="inline-block px-10 py-6 rounded-3xl border-4 ${badgeColor} shadow-md">
+                        <div class="text-xs font-extrabold uppercase tracking-wider mb-1">Nilai Akhir Kamu</div>
+                        <div class="font-display font-extrabold text-6xl my-1">${finalScore}</div>
+                        <div class="font-display font-bold text-2xl mt-2">${predicate}</div>
+                    </div>
+
+                    <p class="text-gray-700 font-bold text-base sm:text-lg max-w-xl mx-auto">${motivation}</p>
+
+                    <div class="pt-2">
+                        <button onclick="openModal('modal-confirm-eval')" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-[0_4px_0_#9C4221]">
+                            🔄 Ulangi Evaluasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap Setelah Selesai -->
+                <div class="mt-8 space-y-4">
+                    <h4 class="font-display font-bold text-2xl text-teal-800">📚 Kunci Jawaban & Pembahasan</h4>
+                    ${EVALUASI_QUESTIONS.map((q, idx) => {
+                        const uAns = evalUserAnswers[idx];
+                        const isRight = uAns === q.correct;
+                        return `
+                            <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50/60 border-emerald-300' : 'bg-rose-50/60 border-rose-300'}">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <span class="font-bold text-sm text-gray-800">${idx + 1}. ${q.q}</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-extrabold flex-shrink-0 ${isRight ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                                        ${isRight ? '✓ Benar (+10)' : '✕ Salah (0)'}
+                                    </span>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1 font-semibold">
+                                    <p class="${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+                                        Jawabanmu: <strong>${String.fromCharCode(65 + uAns)}. ${q.options[uAns]}</strong>
+                                    </p>
+                                    ${!isRight ? `<p class="text-emerald-800">Jawaban Benar: <strong>${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}</strong></p>` : ''}
+                                    <p class="text-gray-700 bg-white/80 p-2.5 rounded-xl mt-1 border border-gray-200">
+                                        <strong>💡 Pembahasan:</strong> ${q.explanation}
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function confirmRestartEvaluasi() {
+            closeModal('modal-confirm-eval');
+            evalCurrentIdx = 0;
+            evalUserAnswers = new Array(EVALUASI_QUESTIONS.length).fill(null);
+            evalSubmitted = false;
+            renderEvaluasi();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           10. INISIALISASI SAAT HALAMAN DIMUAT
+        ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            // Memastikan daftar suara SpeechSynthesis termuat di browser
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+        });
+    </script>
+</body>
+</html>
